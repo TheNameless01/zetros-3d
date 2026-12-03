@@ -1,8 +1,5 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
+import { MainInterface } from './ui/MainInterface';
 
 export default function App() {
-  return <div></div>;
+  return <MainInterface />;
 }

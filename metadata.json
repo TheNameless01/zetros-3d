@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Mercedes-Benz Zetros 2733A 6x6 — 3D Technical Simulator",
+  "description": "Offline interactive 3D teardown, assembly explorer, and technical maintenance reference for the 2013 Mercedes-Benz Zetros 2733A 6x6 (Model Series 949 / BM 949.066).",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

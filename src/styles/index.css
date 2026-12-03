@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0c1015;
+    color: #e6ebf2;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html:lang(ar),
+  html:lang(ar) body {
+    font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: "Barlow Condensed", "IBM Plex Sans Arabic", sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Slim technical scrollbar inside drawers */
+.tech-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.tech-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 20, 28, 0.6);
+}
+
+.tech-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 3px;
+}
+
+.tech-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 155, 38, 0.55);
+}
+
+/* Custom precision range input */
+input[type="range"].tech-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #273140;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"].tech-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  background: #d99b26;
+  cursor: pointer;
+  border: 1px solid #f5d083;
+}
+
+input[type="range"].tech-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  background: #d99b26;
+  cursor: pointer;
+  border: 1px solid #f5d083;
+}
