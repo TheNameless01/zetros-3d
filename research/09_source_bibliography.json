@@ -145,6 +145,42 @@
       "external_url": "https://www.stierius.de",
       "reliability": "COMPONENT_OEM_TECHNICAL",
       "notes": "Documents HPS pressure-bleeding procedures and 90-degree pushrod/slack adjuster geometry check at ~6.2 bar for 410 mm S-cam drum brakes."
+    },
+    {
+      "source_id": "SRC-13",
+      "title": "Mercedes-Benz WIS AP00.20-W-0020H Chassis Lubrication Plan (Abschmierplan) & DTFR 33B120 / 33B140 Grease Standards",
+      "publisher": "Daimler Truck AG / Mercedes-Benz WIS & BeVo",
+      "document_code": "AP00.20-W-0020H / DTFR 33B120 (MB 267.0) / DTFR 33B140 (MB 267.2)",
+      "date_version": "Accessed 2026-12-03",
+      "language": "DE / EN",
+      "url_or_path": "https://operatingfluids.mercedes-benz.com",
+      "external_url": "https://www.mercedes-benz-trucks.com",
+      "reliability": "PRIMARY_OEM_REFERENCED",
+      "notes": "Covers heavy AWD chassis lubrication points (steering knuckles, AWD propshafts, drum brake shafts, trailer hitches), 180 bar maximum grease-gun pressure limit, and maps historic MB 267.0 to DTFR 33B120 (multipurpose NLGI 2) and MB 267.2 to DTFR 33B140 (driveshaft grease). Note: DTFR 13B120 is gear oil MB 235.12, not grease."
+    },
+    {
+      "source_id": "SRC-14",
+      "title": "Ringfeder Type 4040 / G150 & Rockinger RO 400 Automatic Trailer Coupling Maintenance Manuals",
+      "publisher": "Ringfeder / VBG Group & Rockinger / JOST World",
+      "document_code": "Ringfeder 4040/G150 & Rockinger RO 400 Operating/Maintenance Manuals",
+      "date_version": "Accessed 2026-12-03",
+      "language": "EN / DE",
+      "url_or_path": "https://www.jost-world.com",
+      "external_url": "https://www.jost-world.com",
+      "reliability": "COMPONENT_OEM",
+      "notes": "Confirms 1 primary tapered grease nipple on coupling body (plus optional swivel/flange housing nipple on swivel-mount variants) and manual grease application on coupling jaw and drawbar eye underside with coupling open."
+    },
+    {
+      "source_id": "SRC-15",
+      "title": "Mercedes-Benz AL7 / HD7 / HL7 Brake Camshaft (Bremsnockenwelle) & DIN 71412 Grease Fitting Hardware Documentation",
+      "publisher": "Mercedes-Benz EPC Cross-Reference / Diesel Technic / Euroricambi",
+      "document_code": "AL7 / HD7 / HL7 S-Cam Bracket & DIN 71412 (M8x1 / M10x1)",
+      "date_version": "Accessed 2026-12-03",
+      "language": "DE / EN",
+      "url_or_path": "https://www.dieseltechnic.com",
+      "external_url": "https://www.dieseltechnic.com",
+      "reliability": "COMPONENT_OEM_AFTERMARKET",
+      "notes": "Documents standard 1 primary M8x1 or M10x1 DIN 71412 conical grease nipple (0/45/90 deg) per S-cam bearing bracket across AL7, HD7, and HL7 drum-brake axles (6 total on 6x6), and distinguishes sealed vs serviceable automatic slack adjusters."
     }
   ]
 }
