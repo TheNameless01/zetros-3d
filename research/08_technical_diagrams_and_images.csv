@@ -1,0 +1,41 @@
+﻿diagram_id,title,subsystem,source_id,page,confidence,cad_3d_utility
+W00.00-1047-00,Zetros 1833A 4x4 with Dropside Platform (General External View),01_Vehicle_Identification,SRC-01,6,VERIFIED,"Exterior proportions, hood/cab profile, bumper, platform style reference"
+W00.00-1048-00,Zetros 2733A 6x6 with Dropside Platform (General External View),01_Vehicle_Identification,SRC-01,6,VERIFIED,Primary exterior reference for target 6x6 model 949.066
+W00.10-1144-00,Dimensioned Orthographic Drawing — Zetros 1833A 4x4,01_Vehicle_Identification,SRC-01,14,VERIFIED,Comparison baseline for 4x4 cab/front overhang
+W00.10-1145-00,"Dimensioned Orthographic Drawing — Zetros 2733A 6x6 (Wheelbase 4750+1450 mm, Frame/Platform/Approach/Departure Angles)",01_Vehicle_Identification,SRC-01,15,VERIFIED,"CRITICAL 3D blueprint: exact wheelbase 4750+1450, 9574 mm length, 1565 mm platform ref height, 29.3 deg approach, 35.2 deg departure, 12.5 deg ramp"
+W00.20-1064-00,Vehicle Identification Number (VIN) & Model Plate Locations (Chassis Frame & Cab),01_Vehicle_Identification,SRC-01,16,VERIFIED,Hotspot locations for stamped frame VIN and model nameplate
+W00.01-1010-00,Frame Type Plate Location (Right Longitudinal Frame Member),01_Vehicle_Identification,SRC-01,16,VERIFIED,Exact 3D placement of model plate hotspot
+W00.01-1011-00,Engine Serial & Type Plate Location (OM 926 LA),02_Engine,SRC-01,17,VERIFIED,Exact 3D placement of engine identification plate
+W00.01-1012-00,Transmission Type Plate Location (G 131-9),08_Transmission_Clutch,SRC-01,17,VERIFIED,Exact 3D placement of gearbox ID plate
+W00.01-1013-00,Transfer Case Type Plate Location (VG 1700-3W),09_Transfer_Case,SRC-01,18,VERIFIED,Exact 3D placement of VG 1700 ID plate
+W00.01-1014-00,Front Axle Type Plate Location (AL7/56 DS-9),10_Axles,SRC-01,18,VERIFIED,Exact 3D placement of front axle ID plate
+W00.01-1015-00,Rear Axle Type Plate Location (HD7/HL7),10_Axles,SRC-01,18,VERIFIED,Exact 3D placement of rear axle ID plates
+W01.00-1089-00,OM 926 LA Complete Engine Assembly View (Euro 3 / Euro 5),02_Engine,SRC-01,19,VERIFIED,"Core 3D engine geometry: turbocharger, belt drive, oil filter housing, intake/exhaust manifolds"
+W01.00-1090-00,OM 926 LA Power & Torque Performance Curve Graph (240 kW / 1300 Nm),02_Engine,SRC-01,20,VERIFIED,Interactive educational chart asset for Academy Engine Module
+W14.00-1046-00,Euro 5 BlueTec SCR Exhaust Aftertreatment System (SCR Muffler & AdBlue Tank),07_Exhaust,SRC-01,21,VARIANT-DEPENDENT,3D layout for Euro 5 variant SCR catalytic converter and AdBlue dosing lines
+W26.00-1020-00,G 131-9 9-Speed Manual Transmission Assembly with HPS,08_Transmission_Clutch,SRC-01,22,VERIFIED,"3D mesh geometry for G 131-9 bellhousing, main case, and HPS shift actuator tower"
+W28.00-1007-00,VG 1700-3W 3-Shaft Transfer Case Assembly,09_Transfer_Case,SRC-01,23,VERIFIED,"3D geometry for drop-box shafts, input/output flanges, and planetary housing"
+W28.00-1008-00,VG 1700-3W Power Flow & Planetary Interaxle Differential Schematic,09_Transfer_Case,SRC-01,23,VERIFIED,Cutaway animation blueprint showing 1:3.21 unlocked / 1:1 locked torque flow
+W31.00-1126-00,Zetros Ladder Chassis Frame with Crossmembers & Suspension Mounts,19_Chassis_Frame,SRC-01,24,VERIFIED,"3D chassis C-channel side members, crossmembers, and mounting brackets"
+W32.00-1022-00,"Front & Rear Leaf Spring Suspension, Stabilizer Bars & Shock Absorbers",13_Suspension,SRC-01,25,VERIFIED,"3D suspension modeling: parabolic/longitudinal leaf springs, dampers, anti-roll bars"
+W33.00-1023-00,Driven Front Planetary Axle AL7/56 DS-9 Assembly,10_Axles,SRC-01,26,VERIFIED,"3D front axle housing, steering knuckles, tie rod, drum brakes, and hub reduction"
+W35.00-1046-00,1st Rear Planetary Axle with Through-Drive (HD7/56 DS-13) Assembly,10_Axles,SRC-01,27,VERIFIED,3D intermediate axle with top through-drive shaft & diff lock actuator
+W35.00-1047-00,2nd Rear Planetary Axle (HL7/56 DS-13) Assembly,10_Axles,SRC-01,27,VERIFIED,3D rear axle assembly and wheel hub reduction
+W40.10-1048-00,14.00 R20 Wheel & Spare Tire Carrier with Hand Winch (Left Chassis Side),19_Chassis_Frame,SRC-01,28,VERIFIED,3D wheel/rim assembly and left-side spare wheel winch hotspot
+W46.00-1026-00,"Hydraulic Power Steering LS 8 BK Box, Linkage & Drag Link",14_Steering,SRC-01,29,VERIFIED,"3D steering gear box, pitman arm, drag link, and tie rod assembly"
+W54.10-1073-00,"Battery Box, Jump-Start Socket X127 & Military Battery Main Switch (Left Side)",17_Batteries_Charging,SRC-01,29,VERIFIED,3D maintenance hotspots on left chassis beneath cab
+W54.10-1074-00,"Trailer Electrical Sockets X11 (15-pin), X12.8 (NATO ABS), 12-pin VG-Norm",16_Electrical,SRC-01,30,VERIFIED,Rear crossmember trailer socket locations
+W54.21-1255-00,ADR Emergency Shut-Off Switches S5 (Cab Dash) & S109 (Frame Behind Cab),16_Electrical,SRC-01,30,VARIANT-DEPENDENT,Safety cutoff switch locations for ADR-equipped variants
+W54.30-1054-00,Instrument Cluster INS (P2) & Driver Information System (FIS) Layout,18_Cab_Dashboard,SRC-01,31,VERIFIED,Interactive cockpit instrument UI and Telligent warning lamp reference
+W54.21-1254-00,MR Engine Control Unit A6 (Left Side of Engine) & OBD Socket X13,16_Electrical,SRC-01,32,VERIFIED,Engine ECU hotspot and cab diagnostic socket location
+W54.21-1256-00,Cab Passenger-Side Electronics Compartment (FF Board / Control Modules),16_Electrical,SRC-01,32,VERIFIED,Interior electrical bay access procedure & module layout
+W60.00-1129-00,Zetros Cab Shell & 3-Point Mounting Arrangement,18_Cab_Dashboard,SRC-01,33,VERIFIED,3D cab mounting points and structural shell
+W60.80-1136-00,Forward-Tilting Walkable Engine Hood & Bumper Climbing Aids,18_Cab_Dashboard,SRC-01,33,VERIFIED,Animation pivot for tilting hood open in 3D inspection mode
+W60.00-1130-00,"Dashboard, Center Console & Rotary Transfer Case / Diff-Lock Switches",18_Cab_Dashboard,SRC-01,34,VERIFIED,Interior cockpit 3D modeling & switch identification
+W91.00-1263-00,3-Seat Cab Interior Arrangement & Folding Center Seat,18_Cab_Dashboard,SRC-01,35,VERIFIED,Cab interior seating & floor console layout
+W58.20-1089-00,Special Tool W949 589 00 91 00 — HPS Expansion Reservoir Bleeding Adapter,08_Transmission_Clutch,SRC-01,38,VERIFIED,Special tool 3D prop for HPS shift bleeding lesson
+W58.20-1090-00,Special Tool W959 589 00 63 00 — Nozzle Heat-Protection Sleeve Adapter (Cyl 5 & 6),03_Fuel_Injection,SRC-01,38,VERIFIED,Special tool prop for rear cylinder injector service
+N60.00-2247-00,Zetros 6x6 Body Mounting Bolting Layout (CR4 Low-Torsion Mounts & Disc Springs),20_Cargo_Platform,SRC-02,295-296,VERIFIED,EXACT mounting bracket stations and 20x disc spring stack geometry on 6x6 chassis
+W31.20-1000-00,Torsion-Free Diamond / 3-Point Body Subframe Bearing on Zetros Chassis,20_Cargo_Platform,SRC-02,298-300,VARIANT-DEPENDENT,Alternative torsion-free expedition/box body mounting layout
+FIG-ABR-6.6.4,Zetros Compressed Air Distributor (Schäfer A645 990 04 78 & Overflow Valve),15_Braking_Compressed_Air,SRC-02,108-109,VERIFIED,Auxiliary pneumatic tap-off port & valve layout
+FIG-ABR-6.31,"Zetros FF Board, XT7.1 18-Pin Connector, Power Distributor & G97 Winch Prep",16_Electrical,SRC-02,194-201,VERIFIED,Detailed electrical routing & pinout diagrams for cab/chassis interfaces

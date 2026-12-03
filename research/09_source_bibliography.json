@@ -1,0 +1,150 @@
+{
+  "vehicle_target": "2013 Mercedes-Benz Zetros 2733A 6x6 (Model Series 949 / BM 949.066)",
+  "generated_date": "2026-12-03",
+  "sources": [
+    {
+      "source_id": "SRC-01",
+      "title": "The New Zetros — Introduction into Service Manual for Model Series 949",
+      "publisher": "Daimler AG (GSP/OR)",
+      "document_code": "Order no. 6517 1253 02",
+      "date_version": "Copy deadline 08/08; Printout status 10 / 2008",
+      "language": "EN",
+      "url_or_path": "/public/assets/aistudio/Mercedes-Benz_New_Zetros_Trucks_Intro_into_Service_Manual_PDF_cc6190b7.pdf",
+      "external_url": "https://www.manualslib.com/manual/2281415/Mercedes-Benz-Zetros-Series-949.html",
+      "reliability": "PRIMARY_OEM",
+      "notes": "42 pages in clean OEM PDF (also duplicated in 46-page ManualsLib wrapper 76b8d6_063774e5.pdf where PDF page = printed page + 4 vs +1 in clean OEM PDF). Covers 2008 launch baseline of BM 949 (1833A & 2733A)."
+    },
+    {
+      "source_id": "SRC-02",
+      "title": "Mercedes-Benz Body/Equipment Mounting Directives for Trucks (Actros BM 93x, Axor BM 94x/95x, Atego BM 97x, Econic BM 957x, Zetros BM 949x)",
+      "publisher": "Daimler AG",
+      "document_code": "ABR_truck_gesamt_01122012_en",
+      "date_version": "Issue Date: 01.12.2012",
+      "language": "EN",
+      "url_or_path": "/public/assets/aistudio/ABR_truck_gesamt_01122012_en_20121201_37d84dc6.pdf",
+      "external_url": "https://bb-portal.mercedes-benz-trucks.com",
+      "reliability": "PRIMARY_OEM",
+      "notes": "456 pages. Issued Dec 1, 2012 — directly authoritative for 2013 model-year production deltas including Allison 3000 SP (GC8/GC9) option, G131-9 PTO (NH2), Zetros compressed air distributor (6.6.4), FF board & XT7.1 electrical pinouts (6.31), G97 winch interface, CoG heights, and Zetros cargo/body mounting (7.19, N60.00-2247-00)."
+    },
+    {
+      "source_id": "SRC-03",
+      "title": "Mercedes-Benz Trucks Operating Instructions & Technical Documentation Portal (Unimog / Econic / Zetros)",
+      "publisher": "Daimler Truck AG / Mercedes-Benz Special Trucks",
+      "document_code": "Interactive Digital Owner Manuals",
+      "date_version": "Accessed 2026-12-03",
+      "language": "EN / FR / DE",
+      "url_or_path": "https://www.mercedes-benz-trucks.com",
+      "external_url": "https://www.mercedes-benz-trucks.com",
+      "reliability": "PRIMARY_OEM",
+      "notes": "Official OEM portal for battery variants (2x170Ah, 2x220Ah AGM, 4x103Ah NATO), Euro 3 / Euro 5 specs, and operating instruction lookup."
+    },
+    {
+      "source_id": "SRC-04",
+      "title": "Mercedes-Benz Operating Fluids (BeVo / DTFR Specifications)",
+      "publisher": "Mercedes-Benz AG / Daimler Truck AG",
+      "document_code": "MB Sheets 228.3, 228.5, 228.51, 235.0, 235.1, 235.8, 235.20, 236.3, 267.0, 325.0, 326.0, 331.0, 345.0",
+      "date_version": "Current DTFR/BeVo Reference (Accessed 2026-12-03)",
+      "language": "EN / DE / FR",
+      "url_or_path": "https://operatingfluids.mercedes-benz.com",
+      "external_url": "https://bevo.mercedes-benz.com",
+      "reliability": "PRIMARY_OEM",
+      "notes": "Authoritative OEM lubricant, coolant, hydraulic fluid, and grease approval sheets."
+    },
+    {
+      "source_id": "SRC-05",
+      "title": "HIFI FILTER Online Catalogue — MERCEDES ZETROS 2733 Application",
+      "publisher": "HIFI FILTER / Jura Filtration",
+      "document_code": "Catalog Listing: MERCEDES ZETROS 2733",
+      "date_version": "Accessed 2026-12-03",
+      "language": "FR / EN",
+      "url_or_path": "https://catalog.hifi-filter.com",
+      "external_url": "https://www.hifi-filter.com",
+      "reliability": "AFTERMARKET_CATALOG",
+      "notes": "Lists Zetros 2733 filter suite: SO 7082 (oil), SN 916010 & SN 70154 (fuel/water sep), SA 14453 & SA 14473 (air primary/safety), SC 50017 (cabin), SH 56212 (hydraulic/steering)."
+    },
+    {
+      "source_id": "SRC-06",
+      "title": "MANN-FILTER Online Catalog Europe — Heavy Commercial Vehicles & Cross-References (HU 945/2 x, PU 1046/1 x, WK 1080/7 x, CF 1600, C 30 850, CU 3855, H 601/4, TB 1374/13 x, U 620/2 y)",
+      "publisher": "MANN+HUMMEL GmbH",
+      "document_code": "MANN-FILTER Catalog",
+      "date_version": "Accessed 2026-12-03",
+      "language": "EN / DE / FR",
+      "url_or_path": "https://www.mann-filter.com",
+      "external_url": "https://catalog.mann-filter.com",
+      "reliability": "AFTERMARKET_CATALOG",
+      "notes": "Provides exact dimensions and Mercedes-Benz OEM cross-reference numbers for OM 926 LA, cabin, steering, air dryer, and Denoxtronic SCR filters."
+    },
+    {
+      "source_id": "SRC-07",
+      "title": "Truckstar Technical Fluid & Capacity Reference for Mercedes-Benz Aggregates (OM 926 LA, 715.5, 750.861, 730.115, 748.27x, 765.821)",
+      "publisher": "Truckstar Ukraine Technical Reference",
+      "document_code": "MB Aggregate Capacity Tables",
+      "date_version": "Accessed 2026-12-03",
+      "language": "EN / RU",
+      "url_or_path": "https://truckstar.com.ua",
+      "external_url": "https://truckstar.com.ua",
+      "reliability": "SECONDARY_TECHNICAL",
+      "notes": "Documents aggregate fill quantities: OM 926 LA (27.5-29.0 L), G 131-9 / 715.5 (13.0 L), VG 1700 / 750.861 (9.0-11.4 L), AL7 / 730.115 (7.0 L diff + 1.5 L/hub), LS 8 BK / 765.821 (4.5 L)."
+    },
+    {
+      "source_id": "SRC-08",
+      "title": "Mercedes-Benz OM 926 LA Operating & Workshop Reference (Valve Clearance, Cooling, Maintenance Hours, PLD Troubleshooting)",
+      "publisher": "ROPA Fahrzeug- und Maschinenbau / Daimler OM 926 LA Operator Manuals",
+      "document_code": "OM 926 LA Technical / Maintenance Data",
+      "date_version": "Accessed 2026-12-03",
+      "language": "DE / EN",
+      "url_or_path": "https://www.ropa-maschinenbau.de",
+      "external_url": "https://www.ropa-maschinenbau.de",
+      "reliability": "SECONDARY_OEM_DERIVED",
+      "notes": "Provides OM 926 LA cold valve clearance (0.40 mm intake / 0.60 mm exhaust), base engine coolant capacity (~12.5 L engine block; vehicle total variant-dependent), and 400 h (diesel) / 150 h (FAME) oil drain caps."
+    },
+    {
+      "source_id": "SRC-09",
+      "title": "Klein Gelenkwellen — Heavy-Duty Propshaft (Kardanwelle) Maintenance & Greasing Guidelines",
+      "publisher": "Klein Gelenkwellen GmbH",
+      "document_code": "Commercial Driveshaft Maintenance Manual",
+      "date_version": "Accessed 2026-12-03",
+      "language": "DE / EN",
+      "url_or_path": "https://www.klein-gelenkwellen.de",
+      "external_url": "https://www.klein-gelenkwellen.de",
+      "reliability": "COMPONENT_OEM_TECHNICAL",
+      "notes": "Documents commercial propshaft U-joint & slip spline greasing intervals (20,000-50,000 km on-road; shortened & immediate re-grease after fording/high-pressure wash) and purge-until-fresh-grease procedure."
+    },
+    {
+      "source_id": "SRC-10",
+      "title": "Euroricambi / Ravenol / Parts Catalog Cross-References (715.570, 748.270, 748.271, 730.115, 765.821)",
+      "publisher": "Euroricambi Group / Ravenol / Spareto",
+      "document_code": "Aggregate Identification & Parts Data",
+      "date_version": "Accessed 2026-12-03",
+      "language": "EN / FR / DE",
+      "url_or_path": "https://www.euroricambigroup.com",
+      "external_url": "https://www.euroricambigroup.com",
+      "reliability": "SECONDARY_TECHNICAL",
+      "notes": "Confirms aggregate variant codes (748.271 HD7/56 DGS-13 / DS-13, 748.270 HL7/56 DS-13, 730.115 AL7/56 DS-9) and filter dimensional records via Spareto/AutoDoc."
+    },
+    {
+      "source_id": "SRC-11",
+      "title": "UnimogCanada / Unicat / ExpeditionPortal Technical Datasheets — Mercedes-Benz Zetros 2733A 6x6 (2012-2013 Euro 3/Euro 5 & Allison Options)",
+      "publisher": "UnimogCanada / Unicat Expedition Vehicles",
+      "document_code": "Zetros 2733A 6x6 Spec Sheets",
+      "date_version": "2012-2013",
+      "language": "EN / FR",
+      "url_or_path": "https://www.unimogcanada.com",
+      "external_url": "https://www.unimogcanada.com",
+      "reliability": "SECONDARY_COMMERCIAL",
+      "notes": "Corroborates 2012-2013 Zetros 2733A Euro 3 vs Euro 5 configurations, Allison 3000 SP option, 14.00 R20 tires, and weights/dimensions."
+    },
+    {
+      "source_id": "SRC-12",
+      "title": "Stierius / Heavy-Duty HPS Clutch & Shift Bleeding Documentation + Bendix/Truck.net.au S-Cam Drum Brake Maintenance",
+      "publisher": "Stierius GmbH / Bendix Commercial Vehicle Systems",
+      "document_code": "HPS Fluid & 410 mm Drum Brake Slack Adjuster Technical Notes",
+      "date_version": "Accessed 2026-12-03",
+      "language": "DE / EN",
+      "url_or_path": "https://www.stierius.de",
+      "external_url": "https://www.stierius.de",
+      "reliability": "COMPONENT_OEM_TECHNICAL",
+      "notes": "Documents HPS pressure-bleeding procedures and 90-degree pushrod/slack adjuster geometry check at ~6.2 bar for 410 mm S-cam drum brakes."
+    }
+  ]
+}

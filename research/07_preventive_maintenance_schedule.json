@@ -1,0 +1,263 @@
+{
+  "vehicle_target": "2013 Mercedes-Benz Zetros 2733A 6x6 (BM 949.066)",
+  "maintenance_philosophy": "Mercedes-Benz Series 949 combines dynamic Telligent® Maintenance Monitoring (INS/FIS) for engine, transmission, and axles with mandatory driver daily inspections and fixed severe-duty / post-fording chassis checks.",
+  "daily_checklist": {
+    "pre_start": [
+      {
+        "step_id": "DAY-PRE-01",
+        "ref_3d": "ZET-19-CHASSIS / ZET-18-CAB",
+        "operation_en": "360-degree walk-around: inspect ground beneath engine, gearbox, VG 1700, and 3 axles for oil, fuel, or coolant puddles; check 14.00 R20 tires (inflation/cuts/lug nuts) and axle breather lines.",
+        "operation_fr": "Tour complet du véhicule : rechercher toute fuite au sol (huile, carburant, liquide de refroidissement), contrôler les pneus 14.00 R20, écrous de roue et mises à l'air.",
+        "operation_ar": "فحص دائري حول المركبة: التأكد من عدم وجود تسريبات تحت المحرك وناقل الحركة والمحاور، وفحص الإطارات ١٤.٠٠ R20 وصواميل العجلات.",
+        "tools_materials": "Tire pressure gauge, flashlight, rags",
+        "safety_precautions": "Verify wheel chocks clear before moving; never drive with missing/loose lug nuts or torn tire sidewall.",
+        "source_id": "SRC-01 / SRC-03",
+        "confidence": "VERIFIED"
+      },
+      {
+        "step_id": "DAY-PRE-02",
+        "ref_3d": "ZET-15-AIRDRYER",
+        "operation_en": "Pull manual drain rings on compressed air reservoirs to verify zero water or oil carryover (confirms air dryer desiccant health).",
+        "operation_fr": "Purger les réservoirs d'air comprimé via les valves inférieures pour vérifier l'absence d'eau ou d'huile.",
+        "operation_ar": "سحب صمامات تصريف خزانات الهواء المضغوط للتحقق من خلوها من الماء والزيت.",
+        "tools_materials": "Gloves, safety glasses",
+        "safety_precautions": "Stand clear of high-pressure moisture discharge.",
+        "source_id": "SRC-03 / SRC-12",
+        "confidence": "VERIFIED"
+      },
+      {
+        "step_id": "DAY-PRE-03",
+        "ref_3d": "ZET-03-FLT-FUEL-PRI",
+        "operation_en": "Inspect primary fuel water separator transparent bowl and drain accumulated water/sediment.",
+        "operation_fr": "Contrôler le bol transparent du préfiltre séparateur d'eau et purger l'eau décantée.",
+        "operation_ar": "فحص الوعاء الشفاف لفاصل المياه بالوقود وتصريف الماء المتجمع.",
+        "tools_materials": "Catch cup, clean cloth",
+        "safety_precautions": "Dispose of fuel/water safely; wash hands and keep away from ignition sources.",
+        "source_id": "SRC-01 / SRC-05",
+        "confidence": "VERIFIED"
+      },
+      {
+        "step_id": "DAY-PRE-04",
+        "ref_3d": "ZET-04-DIPSTICK / ZET-05-COOLANT-EXP / ZET-14-STR-RES / ZET-08-CLUTCH",
+        "operation_en": "Tilt hood forward (W60.80-1136-00) and check: Engine oil dipstick, Coolant expansion tank (MIN/MAX cold), Power steering dipstick, Clutch/HPS hydraulic reservoir level, Washer tank, Poly-V belt condition, and radiator fin cleanliness.",
+        "operation_fr": "Basculer le capot (W60.80-1136-00) et vérifier : jauge huile moteur, vase d'expansion, niveau direction assistée, bocal embrayage/HPS, lave-glace, courroie Poly-V et propreté radiateur.",
+        "operation_ar": "إمالة غطاء المحرك للأمام وفحص: مستوى زيت المحرك، خزان التبريد (بارد)، زيت التوجيه، سائل القابض/HPS، ماء المساحات، سير المحرك ونظافة الرديتر.",
+        "tools_materials": "Clean lint-free cloths",
+        "safety_precautions": "Never open coolant expansion cap while hot; ensure hood latches snap shut cleanly on both sides before moving.",
+        "source_id": "SRC-01 / SRC-03",
+        "confidence": "VERIFIED"
+      },
+      {
+        "step_id": "DAY-PRE-05",
+        "ref_3d": "ZET-06-AIR-PRI",
+        "operation_en": "Squeeze rubber dust evacuator valve on air filter housing and check cab air-filter restriction warning.",
+        "operation_fr": "Pincer la valve d'évacuation de poussière du boîtier de filtre à air et vérifier l'indicateur de colmatage.",
+        "operation_ar": "الضغط على صمام تفريغ الغبار في علبة فلتر الهواء وفحص مؤشر الانسداد.",
+        "tools_materials": "Gloves",
+        "safety_precautions": "Do not open air filter canister unless restriction indicator triggers or in extreme dust.",
+        "source_id": "SRC-01 / SRC-05",
+        "confidence": "VERIFIED"
+      },
+      {
+        "step_id": "DAY-PRE-06",
+        "ref_3d": "ZET-16-LIGHTS / ZET-18-INS",
+        "operation_en": "Turn battery main switch ON; test exterior lighting, mirrors, horn, wipers, trailer connections, and verify INS/FIS dash self-test, fuel & AdBlue (Euro 5) levels, and Telligent service alerts.",
+        "operation_fr": "Activer le coupe-batterie ; tester éclairage, rétroviseurs, avertisseur, essuie-glaces, prises remorque ; lire l'autotest INS/FIS, niveaux carburant/AdBlue (Euro 5) et alertes Telligent.",
+        "operation_ar": "تشغيل مفتاح البطارية الرئيسي، فحص الإضاءة والمرايا والمساحات، وقراءة شاشة INS/FIS ومستوى الوقود وAdBlue وتنبيهات الصيانة.",
+        "tools_materials": "N/A",
+        "safety_precautions": "Never move truck until Circuit 1 & 2 air brake warning lamps extinguish and spring brake pressure is fully built.",
+        "source_id": "SRC-01 / SRC-03",
+        "confidence": "VERIFIED"
+      }
+    ],
+    "during_operation": [
+      {
+        "step_id": "DAY-OP-01",
+        "ref_3d": "ZET-18-INS",
+        "operation_en": "Monitor INS/FIS gauges & buzzers continuously: Engine coolant temperature, oil pressure, battery charging (~28 V), Circuit 1/2 air pressures, and overtemp/low-coolant/overspeed buzzers (SRC-02 p. 87).",
+        "operation_fr": "Surveiller en continu le combiné INS/FIS et avertisseurs : température moteur, pression d'huile, charge ~28 V, pression d'air circuits 1/2.",
+        "operation_ar": "مراقبة العدادات والإنذارات باستمرار: حرارة المحرك، ضغط الزيت، شحن البطارية (~٢٨ فولت)، وضغط الهواء في الدائرتين ١ و٢.",
+        "tools_materials": "N/A",
+        "safety_precautions": "Stop safely and shut off engine immediately upon red oil pressure loss or coolant overheat alarm.",
+        "source_id": "SRC-01 / SRC-02 / SRC-08",
+        "confidence": "VERIFIED"
+      },
+      {
+        "step_id": "DAY-OP-02",
+        "ref_3d": "ZET-09-VG1700 / ZET-11-DIFFLOCKS",
+        "operation_en": "Shift VG 1700-3W between on-road and off-road ratios ONLY while vehicle is completely stationary; engage interwheel diff locks ONLY on loose terrain and disengage immediately on firm ground.",
+        "operation_fr": "Passer les gammes route/tout-terrain de la VG 1700-3W uniquement véhicule à l'arrêt complet ; désengager les blocages inter-roues sur sol adhérent.",
+        "operation_ar": "تبديل علبة التحويل VG 1700-3W بين الطرق العادية والوعرة عند توقف المركبة تماماً فقط، وفصل أقفال الدفرنس على الطرق الصلبة.",
+        "tools_materials": "N/A",
+        "safety_precautions": "Driveline wind-up damages transfer case and axle shafts if locks remain engaged on dry tarmac.",
+        "source_id": "SRC-01 / SRC-03",
+        "confidence": "VERIFIED"
+      },
+      {
+        "step_id": "DAY-OP-03",
+        "ref_3d": "ZET-15-BRAKES / ZET-14-STEERING",
+        "operation_en": "Verify smooth brake modulation, straight tracking without pull, clean HPS gear shifting without grinding, and absence of drivetrain vibrations or metallic noises.",
+        "operation_fr": "Vérifier l'efficacité du freinage sans déport, la précision de direction, la douceur du passage HPS et l'absence de vibrations.",
+        "operation_ar": "التحقق من استجابة الفرامل بدون انحراف، وسلاسة التوجيه وتبديل التروس HPS، وخلو الأعمدة من الاهتزازات.",
+        "tools_materials": "N/A",
+        "safety_precautions": "Use exhaust/engine brake on long descents to prevent drum brake overheating and fade.",
+        "source_id": "SRC-01 / SRC-03",
+        "confidence": "VERIFIED"
+      }
+    ],
+    "post_operation": [
+      {
+        "step_id": "DAY-POST-01",
+        "ref_3d": "ZET-06-TURBO",
+        "operation_en": "Idle engine for 1 to 2 minutes at low idle after heavy off-road or highway load before switching ignition OFF to cool turbocharger bearings (prevents oil coking).",
+        "operation_fr": "Laisser tourner le moteur au ralenti 1 à 2 minutes après forte charge avant coupure pour refroidir le turbocompresseur.",
+        "operation_ar": "ترك المحرك يعمل على السرعة البطيئة ١ إلى ٢ دقيقة بعد الأحمال الشاقة قبل الإطفاء لتبريد التوربو.",
+        "tools_materials": "N/A",
+        "safety_precautions": "Ensure parking brake is applied cleanly before exiting cab.",
+        "source_id": "SRC-08",
+        "confidence": "VERIFIED"
+      },
+      {
+        "step_id": "DAY-POST-02",
+        "ref_3d": "ZET-17-BATT-SW / ZET-07-SCR",
+        "operation_en": "On Euro 5 (926.947) trucks, wait 5 to 10 minutes after turning key OFF so SCR AdBlue system finishes back-purging BEFORE switching off the military battery main switch.",
+        "operation_fr": "Sur Euro 5 (926.947), attendre 5 à 10 minutes après coupure du contact pour la purge AdBlue AVANT de couper le coupe-batterie.",
+        "operation_ar": "في طرازات يورو ٥، الانتظار ٥ إلى ١٠ دقائق بعد إطفاء المحرك لاكتمال تفريغ AdBlue قبل فصل مفتاح البطارية الرئيسي.",
+        "tools_materials": "N/A",
+        "safety_precautions": "Premature main-switch isolation causes AdBlue crystallization inside pump/dosing lines.",
+        "source_id": "SRC-01 / SRC-02 / SRC-06",
+        "confidence": "VARIANT-DEPENDENT"
+      },
+      {
+        "step_id": "DAY-POST-03",
+        "ref_3d": "ZET-08-PS / ZET-10-AXLES / ZET-15-BRAKES",
+        "operation_en": "Post-operation & post-fording walkaround: clear mud/debris from radiator, drum brakes, and wheel rims; drain air tanks if manual check scheduled; if vehicle crossed water >800 mm, schedule immediate axle/VG oil inspection and propshaft/kingpin re-greasing.",
+        "operation_fr": "Tour de contrôle après mission : nettoyer boue sur radiateur et freins, vérifier fuites ; après passage à gué (>800 mm), planifier contrôle immédiat huiles ponts/BT et regraissage cardans/pivots.",
+        "operation_ar": "فحص ما بعد التشغيل: إزالة الطين عن الرديتر والفرامل، وبعد عبور المياه العميقة (>٨٠٠ مم) فحص زيوت المحاور والدبل وإعادة تشحيم أعمدة الإدارة والمفصلات فوراً.",
+        "tools_materials": "Flashlight, grease gun (post-fording)",
+        "safety_precautions": "Never leave vehicle unattended on grade without wheel chocks if parking air brakes bled down.",
+        "source_id": "SRC-01 / SRC-09",
+        "confidence": "VERIFIED"
+      }
+    ]
+  },
+  "periodic_schedule": [
+    {
+      "sched_id": "PM-01",
+      "ref_3d": "ZET-04-ENG-LUBE / ZET-04-FLT-OIL",
+      "operation_en": "Engine Oil & Oil Filter Replacement (OM 926 LA)",
+      "operation_fr": "Vidange d'huile moteur et remplacement du filtre à huile (OM 926 LA)",
+      "operation_ar": "تغيير زيت المحرك وفلتر الزيت (OM 926 LA)",
+      "trigger_hours": "Max 400 h (diesel) / 150 h (FAME biodiesel) per SRC-08",
+      "trigger_distance_km": "25,000 - 50,000 km off-road / Telligent Category C (up to 60,000 km highway w/ 228.5)",
+      "trigger_calendar": "Minimum 12 months (even if low km/hours)",
+      "telligent_monitored": true,
+      "source_id": "SRC-01 / SRC-04 / SRC-08",
+      "confidence": "VARIANT-DEPENDENT"
+    },
+    {
+      "sched_id": "PM-02",
+      "ref_3d": "ZET-03-FLT-FUEL-PRI / ZET-03-FLT-FUEL-SEC",
+      "operation_en": "Primary Water Separator & Secondary Fine Fuel Filter Replacement",
+      "operation_fr": "Remplacement préfiltre séparateur d'eau et filtre carburant principal",
+      "operation_ar": "تغيير فلتر الوقود الأولي (فاصل المياه) والفلتر الرئيسي الدقيق",
+      "trigger_hours": "400 h typical / halved in dusty or low-quality fuel operation (exact Zetros 949 limit UNCONFIRMED)",
+      "trigger_distance_km": "Per Telligent / alongside Engine Oil Service in severe duty",
+      "trigger_calendar": "Annual minimum",
+      "telligent_monitored": true,
+      "source_id": "SRC-05 / SRC-06 / SRC-08",
+      "confidence": "UNCONFIRMED"
+    },
+    {
+      "sched_id": "PM-03",
+      "ref_3d": "ZET-06-AIR-PRI / ZET-06-AIR-SEC",
+      "operation_en": "Air Filter Primary Element (SA 14453) & Safety Element (SA 14473 / CF 1600)",
+      "operation_fr": "Remplacement filtre à air principal et élément de sécurité",
+      "operation_ar": "تغيير فلتر الهواء الرئيسي وعنصر الأمان الثانوي",
+      "trigger_hours": "Condition-based (dashboard restriction switch)",
+      "trigger_distance_km": "Condition-based",
+      "trigger_calendar": "Max 24 months primary; Safety every 3-5 primary changes",
+      "telligent_monitored": false,
+      "source_id": "SRC-05 / SRC-06",
+      "confidence": "VARIANT-DEPENDENT"
+    },
+    {
+      "sched_id": "PM-04",
+      "ref_3d": "ZET-02-VALVES / ZET-02-BELT",
+      "operation_en": "Intake/Exhaust Valve Clearance Check (0.40 / 0.60 mm Cold) & Poly-V Belt Replacement",
+      "operation_fr": "Contrôle/réglage du jeu aux soupapes (0,40 / 0,60 mm) et courroie Poly-V",
+      "operation_ar": "ضبط خلوص الصمامات (٠.٤٠ / ٠.٦٠ مم بارد) واستبدال سير Poly-V",
+      "trigger_hours": "UNKNOWN exact Zetros 949 hour limit (OM 926 initial/periodic check per Wartungsheft)",
+      "trigger_distance_km": "Per Telligent / MB Maintenance Sheet",
+      "trigger_calendar": "Per inspection",
+      "telligent_monitored": false,
+      "source_id": "SRC-08",
+      "confidence": "UNCONFIRMED"
+    },
+    {
+      "sched_id": "PM-05",
+      "ref_3d": "ZET-10-KP / ZET-08-PS / ZET-19-HITCH",
+      "operation_en": "Chassis & Drivetrain Greasing: Kingpins, Serviceable Propshafts, Steering Linkages (if fitted), Trailer Hitch",
+      "operation_fr": "Graissage châssis : pivots d'essieu, arbres de transmission, timonerie, crochet d'attelage",
+      "operation_ar": "تشحيم الهيكل وأعمدة الإدارة ومفصلات التوجيه وخطاف القطر",
+      "trigger_hours": "Every 100-250 h off-road / immediately post-fording or pressure wash",
+      "trigger_distance_km": "5,000-10,000 km hitch; 10,000-25,000 km kingpins/off-road propshafts (20,000-50,000 km road)",
+      "trigger_calendar": "Monthly to Semi-Annually (halved in severe desert/mud duty)",
+      "telligent_monitored": false,
+      "source_id": "SRC-01 / SRC-04 / SRC-09",
+      "confidence": "VARIANT-DEPENDENT"
+    },
+    {
+      "sched_id": "PM-06",
+      "ref_3d": "ZET-15-AIRDRYER / ZET-18-CABIN",
+      "operation_en": "Air Dryer Desiccant Cartridge (TB 1374/13x) & Cabin Pollen Filter (CU 3855)",
+      "operation_fr": "Remplacement cartouche dessiccateur d'air et filtre d'habitacle",
+      "operation_ar": "تغيير خرطوشة مجفف الهواء وفلتر هواء المقصورة",
+      "trigger_hours": "UNKNOWN",
+      "trigger_distance_km": "Per annual inspection (sooner if moisture in tanks / clogged HVAC)",
+      "trigger_calendar": "Every 12 months (before winter for air dryer)",
+      "telligent_monitored": false,
+      "source_id": "SRC-02 / SRC-05 / SRC-06",
+      "confidence": "VERIFIED"
+    },
+    {
+      "sched_id": "PM-07",
+      "ref_3d": "ZET-08-G131 / ZET-09-VG1700 / ZET-10-AXLES / ZET-12-HUBS",
+      "operation_en": "Drivetrain Oil Renewals: G 131-9 Gearbox, VG 1700-3W Transfer Case, AL7/HD7/HL7 Diffs & Planetary Hubs",
+      "operation_fr": "Vidange boîte G 131-9, boîte de transfert VG 1700-3W, ponts et réducteurs de moyeux",
+      "operation_ar": "تغيير زيت علبة التروس G 131-9 وعلبة التحويل VG 1700 والدفرنسات وصرر العجلات",
+      "trigger_hours": "UNKNOWN exact Zetros 949 limit (mandatory check post-fording)",
+      "trigger_distance_km": "Per Telligent® Maintenance Computer (depends on MB 235.1 mineral vs 235.8/235.11 synthetic oil)",
+      "trigger_calendar": "Every 24-36 months max (exact Wartungsheft calendar cap UNCONFIRMED)",
+      "telligent_monitored": true,
+      "source_id": "SRC-01 / SRC-04 / SRC-07",
+      "confidence": "UNCONFIRMED"
+    },
+    {
+      "sched_id": "PM-08",
+      "ref_3d": "ZET-05-COOLING / ZET-08-CLUTCH / ZET-07-SCR",
+      "operation_en": "Coolant Renewal (MB 325.0/326.0), Clutch Fluid (if DOT 4 fitted), & Euro 5 AdBlue Filter (U 620/2 y)",
+      "operation_fr": "Remplacement liquide de refroidissement, liquide embrayage (si DOT 4) et filtre AdBlue (Euro 5)",
+      "operation_ar": "تغيير سائل التبريد وسائل القابض (إذا كان DOT 4) وفلتر AdBlue (يورو ٥)",
+      "trigger_hours": "UNKNOWN",
+      "trigger_distance_km": "AdBlue filter ~80,000-120,000 km (UNCONFIRMED)",
+      "trigger_calendar": "DOT 4 clutch fluid: every 24 months (not required if MB 345.0 fitted); Coolant: ~36 months (UNCONFIRMED)",
+      "telligent_monitored": false,
+      "source_id": "SRC-02 / SRC-04 / SRC-06 / SRC-12",
+      "confidence": "VARIANT-DEPENDENT"
+    },
+    {
+      "sched_id": "PM-09",
+      "ref_3d": "ZET-17-BATT-ALT",
+      "operation_en": "Battery Storage Maintenance Protocol (Idle Fleet / Stored Vehicles)",
+      "operation_fr": "Protocole de conservation des batteries lors d'immobilisation prolongée",
+      "operation_ar": "إجراءات صيانة البطاريات أثناء التخزين أو التوقف الطويل",
+      "trigger_hours": "N/A",
+      "trigger_distance_km": "N/A",
+      "trigger_calendar": ">1 week idle: disconnect ground/main switch; >1 month: remove & store 0-30°C maintaining >12.55 V (<12.1 V causes sulfation damage)",
+      "telligent_monitored": false,
+      "source_id": "SRC-02",
+      "confidence": "VERIFIED"
+    }
+  ]
+}

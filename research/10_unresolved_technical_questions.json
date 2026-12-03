@@ -1,0 +1,85 @@
+{
+  "vehicle_target": "2013 Mercedes-Benz Zetros 2733A 6x6 (BM 949.066)",
+  "unresolved_items": [
+    {
+      "gap_id": "GAP-01",
+      "subsystem": "01_Vehicle_Identification",
+      "question": "What is the exact target vehicle specification on its VIN / VeDoc Datacard: Euro 3 (926.935) vs Euro 5 BlueTec SCR (926.947), Manual G131-9 (GT1) vs Optional Allison 3000 SP (GC8/GC9), 25 t vs 27 t load variant, and Civilian vs Military (NATO black-out lighting, RDR/CTIS, 1195/1500 mm deep fording)?",
+      "status": "VARIANT-DEPENDENT",
+      "impact_on_3d_academy": "Determines whether AdBlue tank & SCR muffler, Allison cooler/spin-on filters, and deep-fording breather lines/CTIS valves appear in the 3D scene.",
+      "resolution_source": "Target fleet/vehicle 17-digit VIN (WDB949066...) + Mercedes-Benz VeDoc / Parts Information (Xentry Parts)."
+    },
+    {
+      "gap_id": "GAP-02",
+      "subsystem": "04_Lubrication_System & 05_Cooling_System",
+      "question": "What are the exact Zetros BM 949.066 factory-specified engine oil refill quantity (between 27.5 L and 29.0 L depending on sump code) and total cooling system capacity (beyond the ~12.5 L base OM 926 LA engine block capacity, accounting for Zetros radiator & optional cab/auxiliary heater)?",
+      "status": "VARIANT-DEPENDENT",
+      "impact_on_3d_academy": "Required for exact numeric fluid-fill quiz validation in the preventive maintenance simulator.",
+      "resolution_source": "Zetros Series 949 Operating Instructions (Betriebsanleitung, 'Capacities' table) or MB WIS document for BM 949.066."
+    },
+    {
+      "gap_id": "GAP-03",
+      "subsystem": "08_Transmission_Clutch & 09_Transfer_Case",
+      "question": "Does the 2013 Zetros 2733A hydraulic clutch + HPS circuit strictly use hydraulic fluid per MB Sheet 345.0 or brake fluid per MB Sheet 331.0 (DOT 4)? And is the VG 1700-3W fitted with an external oil cooler (9.0 L without cooler vs 11.4 L with cooler)?",
+      "status": "VARIANT-DEPENDENT",
+      "impact_on_3d_academy": "CRITICAL safety issue: mixing MB 345.0 synthetic hydraulic oil and DOT 4 glycol brake fluid destroys seals. Must confirm reservoir cap marking and equipment code before publishing fill procedure.",
+      "resolution_source": "Physical reservoir cap markings / MB WIS AR25.20 / AR26.10 / ABR p. 52 confirmation via VIN."
+    },
+    {
+      "gap_id": "GAP-04",
+      "subsystem": "10_Front_Rear_Axles & 12_Planetary_Hub_Reduction",
+      "question": "What are the exact OEM differential center-housing and planetary hub oil capacities for 2013 Zetros axles AL7/56 DS-9 (730.115), HD7/56 DS-13 (748.271), and HL7/56 DS-13 (748.270)?",
+      "status": "UNCONFIRMED",
+      "impact_on_3d_academy": "AL7 is documented around ~7.0 L diff + 1.5 L/hub, while HD7/HL7 ranges broadly (8.0-14.0 L diff; 2.5-3.25 L/hub depending on 233 mm vs 300 mm ring gear variants). Needs exact BM 949.066 capacity table.",
+      "resolution_source": "Zetros 949 Operating Instructions 'Füllmengen' / MB WIS BF33.10 & BF35.10 for 730.115 / 748.271 / 748.270."
+    },
+    {
+      "gap_id": "GAP-05",
+      "subsystem": "04_Lubrication_Points",
+      "question": "What is the exact count, thread size, and 3D coordinate of every grease nipple (graisseur / Schmiernippel) on a 2013 Zetros 2733A 6x6 — specifically: (a) how many propshaft slip-spline and U-joint nipples are sealed-for-life vs serviceable; (b) whether brake S-cam bearings and automatic slack adjusters have grease nipples; (c) whether leaf-spring shackles are strictly maintenance-free rubber/composite bushings (as stated on SRC-01 p.25) or have greasable pins on specific heavy/export options; (d) exact nipple locations on the AL7/56 DS-9 kingpins and drag link?",
+      "status": "UNCONFIRMED",
+      "impact_on_3d_academy": "Rule prohibits inventing grease nipple coordinates or counts. Exact 3D hotspot pins must wait for the factory MB Lubrication Chart (Abschmierplan) or physical walkaround audit.",
+      "resolution_source": "MB WIS AP00.20-W-xxxx Lubrication Chart for BM 949.066 + physical inspection of a 2013 Zetros 2733A."
+    },
+    {
+      "gap_id": "GAP-06",
+      "subsystem": "03_Fuel_Injection & 06_Air_Intake (Filters)",
+      "question": "Confirm exact Mercedes OEM part numbers for the 2013 Zetros 2733A primary air filter element (paired with MANN CF 1600 / HIFI SA 14473 safety element — whether C 30 850/6 or /7 or another A 004 094 xx 04 variant) and confirm whether the chassis uses the heated Racor/Mann WK 1080/7 x water separator or a separate cartridge pre-filter.",
+      "status": "VARIANT-DEPENDENT",
+      "impact_on_3d_academy": "High-dust desert/military air filter pre-cleaners and heated fuel/water separators vary by SA (special equipment) code.",
+      "resolution_source": "Mercedes-Benz EPC / Xentry Parts lookup by VIN + physical filter housing inspection."
+    },
+    {
+      "gap_id": "GAP-07",
+      "subsystem": "15_Braking_Compressed_Air",
+      "question": "What are the exact drum diameter & lining width specifications (410 mm x 180 mm vs 200/220 mm), operating cut-out air pressures (10.0 vs 12.5 bar), and whether the rear bogie uses mechanical ALB or electronic brake regulation in 2013 BM 949.066?",
+      "status": "UNCONFIRMED",
+      "impact_on_3d_academy": "Needed for accurate brake inspection tolerances, air-gauge simulator thresholds, and slack adjuster angle lessons.",
+      "resolution_source": "Zetros 949 Operating Instructions (Brakes section) & MB WIS AP42.xx."
+    },
+    {
+      "gap_id": "GAP-08",
+      "subsystem": "07_Preventive_Maintenance_Schedule",
+      "question": "What are the exact factory-published kilometer, hour, and calendar-month thresholds in the official Zetros Series 949 Maintenance Booklet (Wartungsheft AP00.20) for transmission, transfer case, axle/hub oil, coolant renewal, air dryer desiccant, and valve clearance checks under normal vs severe off-road operation?",
+      "status": "UNCONFIRMED",
+      "impact_on_3d_academy": "Telligent dynamically computes engine/drivetrain service, while fixed fallback intervals vary by duty category (A/B/C) and fuel sulfur content.",
+      "resolution_source": "Official Mercedes-Benz Service Booklet (Wartungsheft) for Model Series 949 / Telligent parameter sheet."
+    },
+    {
+      "gap_id": "GAP-09",
+      "subsystem": "02_Engine & 16_Electrical",
+      "question": "What are the exact poly-V belt routing diagram, rib count/length, alternator output rating (28V 80A vs 100A vs 110A), and torque specifications for wheel lug nuts, drain plugs, and filter caps on 2013 Zetros 2733A?",
+      "status": "VARIANT-DEPENDENT",
+      "impact_on_3d_academy": "Wheel lug torque (typically M22x1.5 on 10-stud heavy hubs) and drain plug torques must not be guessed for interactive torque-wrench exercises.",
+      "resolution_source": "Zetros 949 Operating Instructions ('Wheel change' / 'Technical data') & MB WIS AR00.xx torque tables."
+    },
+    {
+      "gap_id": "GAP-10",
+      "subsystem": "20_Cargo_Platform",
+      "question": "Which exact cargo platform mounting architecture is fitted on the target 2013 Zetros 2733A 6x6: Daimler standard dropside cargo platform on CR4 low-torsion mounts (N60.00-2247-00) or a custom torsion-free 3-point/diamond subframe (W31.20-1000-00)?",
+      "status": "VARIANT-DEPENDENT",
+      "impact_on_3d_academy": "Changes inspection hotspots along the chassis subframe, disc-spring preload checks (h=34.5 mm on CR4), and pivot bearing grease/wear checks.",
+      "resolution_source": "Bodybuilder documentation / physical inspection of chassis cross-brackets behind cab."
+    }
+  ]
+}
