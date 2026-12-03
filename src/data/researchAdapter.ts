@@ -1,6 +1,9 @@
 import componentInventoryRaw from '../../research/02_component_inventory.json';
 import filterCatalogueRaw from '../../research/05_filter_catalogue.json';
 import fluidsRaw from '../../research/06_fluids_and_lubricants.json';
+import maintenanceScheduleRaw from '../../research/07_preventive_maintenance_schedule.json';
+import sourceBibliographyRaw from '../../research/09_source_bibliography.json';
+import unresolvedQuestionsRaw from '../../research/10_unresolved_technical_questions.json';
 import lubricationInventoryRaw from '../../research/17_final_lubrication_inventory.json';
 import greaseScenariosRaw from '../../research/22_grease_nipple_count_scenarios.json';
 import type {
@@ -33,6 +36,20 @@ export interface ResearchInventoryItem {
   confidence: 'VERIFIED' | 'VARIANT-DEPENDENT' | 'UNCONFIRMED';
 }
 
+export interface PeriodicScheduleItem {
+  sched_id: string;
+  ref_3d: string;
+  operation_en: string;
+  operation_fr: string;
+  operation_ar: string;
+  trigger_hours: string;
+  trigger_distance_km: string;
+  trigger_calendar: string;
+  telligent_monitored: boolean;
+  source_id: string;
+  confidence: string;
+}
+
 export const RESEARCH_SUBSYSTEMS =
   componentInventoryRaw.components as ResearchInventoryItem[];
 
@@ -41,6 +58,15 @@ export const RESEARCH_FILTERS =
 
 export const RESEARCH_FLUIDS =
   fluidsRaw.fluids as FluidRecord[];
+
+export const RESEARCH_MAINTENANCE_PHILOSOPHY =
+  maintenanceScheduleRaw.maintenance_philosophy as string;
+
+export const RESEARCH_PERIODIC_SCHEDULE =
+  maintenanceScheduleRaw.periodic_schedule as PeriodicScheduleItem[];
+
+export const RESEARCH_SOURCE_BIBLIOGRAPHY = sourceBibliographyRaw;
+export const RESEARCH_UNRESOLVED_QUESTIONS = unresolvedQuestionsRaw;
 
 export const RESEARCH_LUBRICATION_POINTS =
   lubricationInventoryRaw.records as LubricationPointRecord[];

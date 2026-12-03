@@ -28,6 +28,7 @@ import { ZETROS_COMPONENTS } from '../data/components/zetrosComponents';
 import { ASSEMBLIES_MANIFEST } from '../data/configurations/assembliesManifest';
 import { CAMERA_PRESET_ORDER, CAMERA_PRESETS } from '../data/configurations/cameraPresets';
 import { getRelatedComponentIds } from '../data/relationships/systemRelationships';
+import { safeGetStorageItem, safeSetStorageItem } from '../data/storage';
 import { TRANSLATIONS } from '../data/translations/i18n';
 import type {
   AcademyChapter,
@@ -50,6 +51,51 @@ import { Navigation } from './Navigation';
 import { ViewportOverlay } from './ViewportOverlay';
 
 const PROGRESS_STORAGE_KEY = 'zetros_academy_progress_v1';
+const SETTINGS_STORAGE_KEY = 'zetros_app_settings_v1';
+
+interface AppSettingsState {
+  language: Language;
+  config: VehicleConfiguration;
+  narrationEnabled: boolean;
+  sfxEnabled: boolean;
+  audioVolume: number;
+  showCallouts: boolean;
+}
+
+const DEFAULT_SETTINGS: AppSettingsState = {
+  language: 'en',
+  config: {
+    emissionVariant: 'euro5',
+    transmissionVariant: 'g131-9',
+    lubeScenarioId: 'SCN-MIN-10',
+    trailerHitchEquipped: false,
+  },
+  narrationEnabled: false,
+  sfxEnabled: true,
+  audioVolume: 0.7,
+  showCallouts: false,
+};
+
+function loadAppSettings(): AppSettingsState {
+  try {
+    const raw = safeGetStorageItem(SETTINGS_STORAGE_KEY);
+    if (!raw) return DEFAULT_SETTINGS;
+    const parsed = JSON.parse(raw) as Partial<AppSettingsState>;
+    return {
+      language: parsed.language === 'fr' || parsed.language === 'ar' ? parsed.language : 'en',
+      config: parsed.config ?? DEFAULT_SETTINGS.config,
+      narrationEnabled: Boolean(parsed.narrationEnabled),
+      sfxEnabled: typeof parsed.sfxEnabled === 'boolean' ? parsed.sfxEnabled : true,
+      audioVolume:
+        typeof parsed.audioVolume === 'number' && parsed.audioVolume >= 0 && parsed.audioVolume <= 1
+          ? parsed.audioVolume
+          : 0.7,
+      showCallouts: Boolean(parsed.showCallouts),
+    };
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
+}
 
 const DEFAULT_PROGRESS: AcademyProgressState = {
   completedChapterIds: [],
@@ -60,7 +106,7 @@ const DEFAULT_PROGRESS: AcademyProgressState = {
 
 function loadAcademyProgress(): AcademyProgressState {
   try {
-    const raw = window.localStorage.getItem(PROGRESS_STORAGE_KEY);
+    const raw = safeGetStorageItem(PROGRESS_STORAGE_KEY);
     if (!raw) return DEFAULT_PROGRESS;
     const parsed = JSON.parse(raw) as Partial<AcademyProgressState>;
     return {
@@ -108,15 +154,11 @@ export function MainInterface() {
   const [engineReady, setEngineReady] = useState(false);
   const [webglError, setWebglError] = useState<string | null>(null);
 
-  const [language, setLanguage] = useState<Language>('en');
+  const [initialSettings] = useState<AppSettingsState>(loadAppSettings);
+  const [language, setLanguage] = useState<Language>(initialSettings.language);
   const [hudHidden, setHudHidden] = useState(false);
 
-  const [config, setConfig] = useState<VehicleConfiguration>({
-    emissionVariant: 'euro5',
-    transmissionVariant: 'g131-9',
-    lubeScenarioId: 'SCN-MIN-10',
-    trailerHitchEquipped: false,
-  });
+  const [config, setConfig] = useState<VehicleConfiguration>(initialSettings.config);
 
   const [selectedComponentId, setSelectedComponentId] = useState<string | null>(null);
   const [selectedMarkerId, setSelectedMarkerId] = useState<string | null>(null);
@@ -131,7 +173,7 @@ export function MainInterface() {
   const [relationshipMode, setRelationshipMode] = useState(false);
   const [maintenanceMode, setMaintenanceMode] = useState(false);
   const [maintenanceFilter, setMaintenanceFilter] = useState<MaintenanceCategoryFilter>('all');
-  const [showCallouts, setShowCallouts] = useState(false);
+  const [showCallouts, setShowCallouts] = useState(initialSettings.showCallouts);
 
   const [explodeFactor, setExplodeFactor] = useState(0);
   const [explodePlaying, setExplodePlaying] = useState(false);
@@ -148,9 +190,9 @@ export function MainInterface() {
   const [timelinePlaying, setTimelinePlaying] = useState(false);
 
   const [audioPopoverOpen, setAudioPopoverOpen] = useState(false);
-  const [narrationEnabled, setNarrationEnabled] = useState(false);
-  const [sfxEnabled, setSfxEnabled] = useState(true);
-  const [audioVolume, setAudioVolume] = useState(0.7);
+  const [narrationEnabled, setNarrationEnabled] = useState(initialSettings.narrationEnabled);
+  const [sfxEnabled, setSfxEnabled] = useState(initialSettings.sfxEnabled);
+  const [audioVolume, setAudioVolume] = useState(initialSettings.audioVolume);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isSpeechPaused, setIsSpeechPaused] = useState(false);
 
@@ -165,14 +207,22 @@ export function MainInterface() {
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
   }, [language]);
 
-  // Persist Academy progress locally
+  // Persist Academy progress and app settings safely (supports strict file:// fallback)
   useEffect(() => {
-    try {
-      window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(academyProgress));
-    } catch {
-      // Ignore storage quota errors
-    }
+    safeSetStorageItem(PROGRESS_STORAGE_KEY, JSON.stringify(academyProgress));
   }, [academyProgress]);
+
+  useEffect(() => {
+    const nextSettings: AppSettingsState = {
+      language,
+      config,
+      narrationEnabled,
+      sfxEnabled,
+      audioVolume,
+      showCallouts,
+    };
+    safeSetStorageItem(SETTINGS_STORAGE_KEY, JSON.stringify(nextSettings));
+  }, [language, config, narrationEnabled, sfxEnabled, audioVolume, showCallouts]);
 
   // Initialize Three.js engine once
   useEffect(() => {
@@ -203,6 +253,9 @@ export function MainInterface() {
         setIsSpeaking(audio.isSpeaking());
         setIsSpeechPaused(audio.isPaused());
       });
+      audio.setNarrationEnabled(initialSettings.narrationEnabled);
+      audio.setSfxEnabled(initialSettings.sfxEnabled);
+      audio.setVolume(initialSettings.audioVolume);
 
       const interaction = new InteractionManager(
         cameraManager.camera,

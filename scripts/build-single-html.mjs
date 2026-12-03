@@ -94,7 +94,17 @@ const finalHtml = htmlTemplate
   .replace('</body>', () => `  <script>\n${safeJs}\n  </script>\n</body>`);
 
 fs.writeFileSync(outPath, finalHtml, 'utf8');
+const artifactDir = path.join(
+  rootDir,
+  '.aistudio/artifacts/brain/1522f050-13f4-43a4-bf01-3f6783f9f600'
+);
+if (fs.existsSync(artifactDir)) {
+  fs.copyFileSync(
+    outPath,
+    path.join(artifactDir, 'Zetros_2733A_6x6_Teardown_Maintenance_Academy.html')
+  );
+}
 const stats = fs.statSync(outPath);
 console.log(
-  `Created ${path.basename(outPath)} (${(stats.size / (1024 * 1024)).toFixed(2)} MB)`
+  `Created ${path.basename(outPath)} (${stats.size} bytes / ${(stats.size / (1024 * 1024)).toFixed(2)} MB)`
 );

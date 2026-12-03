@@ -12,6 +12,10 @@ import {
 } from 'lucide-react';
 import { ACADEMY_CHAPTERS, INSPECTION_CHECKLIST_ITEMS } from '../data/academy/academyCurriculum';
 import { ZETROS_COMPONENTS } from '../data/components/zetrosComponents';
+import {
+  RESEARCH_MAINTENANCE_PHILOSOPHY,
+  RESEARCH_PERIODIC_SCHEDULE,
+} from '../data/researchAdapter';
 import type { UIStrings } from '../data/translations/i18n';
 import type {
   AcademyChapter,
@@ -414,6 +418,32 @@ export function AcademyDrawer({
               </div>
             );
           })}
+
+          {/* Periodic Maintenance Schedule (07_preventive_maintenance_schedule.json) */}
+          <div className="space-y-1.5 pt-1">
+            <div className="font-mono-tech border-b border-[#D8D5CD] pb-1 text-[10px] font-bold uppercase tracking-wider text-[#FF4D1C]">
+              Periodic Maintenance Schedule (PM-01 – PM-09)
+            </div>
+            <p className="text-[10px] text-[#525866]">{RESEARCH_MAINTENANCE_PHILOSOPHY}</p>
+            <div className="space-y-1.5">
+              {RESEARCH_PERIODIC_SCHEDULE.map((pm) => (
+                <div key={pm.sched_id} className="border border-[#D8D5CD] bg-[#FAF9F6] p-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono-tech font-bold text-[#181A1E]">{pm.sched_id}</span>
+                    <span className="font-mono-tech text-[9px] text-[#525866]">{pm.source_id}</span>
+                  </div>
+                  <div className="mt-0.5 font-semibold text-[#181A1E]">
+                    {language === 'fr' ? pm.operation_fr : language === 'ar' ? pm.operation_ar : pm.operation_en}
+                  </div>
+                  <div className="mt-1 space-y-0.5 text-[10px] text-[#525866]">
+                    <div>Hours: {pm.trigger_hours}</div>
+                    <div>Distance: {pm.trigger_distance_km}</div>
+                    <div>Calendar: {pm.trigger_calendar}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       )}
 
