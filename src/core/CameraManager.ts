@@ -13,7 +13,7 @@ export class CameraManager {
   private readonly goalTarget = new THREE.Vector3();
   private goalFov = 42;
   private isTransitioning = false;
-  private activePreset: CameraPresetId = 'exterior';
+  private activePreset: CameraPresetId = 'three-quarter';
   private userInterruptCallbacks = new Set<() => void>();
   private removeTick: () => void;
 
@@ -22,18 +22,18 @@ export class CameraManager {
     const width = Math.max(sceneManager.container.clientWidth, 1);
     const height = Math.max(sceneManager.container.clientHeight, 1);
 
-    const ext = CAMERA_PRESETS.exterior;
-    this.camera = new THREE.PerspectiveCamera(ext.fov ?? 42, width / height, 0.12, 160);
+    const ext = CAMERA_PRESETS['three-quarter'];
+    this.camera = new THREE.PerspectiveCamera(ext.fov ?? 42, width / height, 0.1, 160);
     this.camera.position.set(...ext.position);
 
     this.controls = new OrbitControls(this.camera, sceneManager.renderer.domElement);
     this.controls.target.set(...ext.target);
     this.controls.enableDamping = true;
-    this.controls.dampingFactor = 0.08;
-    this.controls.minDistance = 1.4;
+    this.controls.dampingFactor = 0.085;
+    this.controls.minDistance = 1.05;
     this.controls.maxDistance = 26;
-    this.controls.minPolarAngle = 0.08;
-    this.controls.maxPolarAngle = Math.PI * 0.58;
+    this.controls.minPolarAngle = 0.04;
+    this.controls.maxPolarAngle = Math.PI * 0.64;
     this.controls.update();
 
     this.goalPos.copy(this.camera.position);
@@ -45,7 +45,6 @@ export class CameraManager {
     });
 
     this.controls.addEventListener('start', () => {
-      // Immediately cancel automated transition when user orbits/zooms/pans
       this.isTransitioning = false;
       for (const cb of this.userInterruptCallbacks) {
         cb();
@@ -78,7 +77,7 @@ export class CameraManager {
     this.sceneManager.requestRender();
   }
 
-  public focusObject(object: THREE.Object3D, distanceScale = 2.45): void {
+  public focusObject(object: THREE.Object3D, distanceScale = 2.35): void {
     const box = new THREE.Box3().setFromObject(object);
     if (box.isEmpty()) return;
 
@@ -87,31 +86,46 @@ export class CameraManager {
     box.getCenter(center);
     box.getSize(size);
 
-    const maxDim = Math.max(size.x, size.y, size.z, 0.85);
+    const maxDim = Math.max(size.x, size.y, size.z, 0.8);
     const offsetDir = this.camera.position.clone().sub(this.controls.target);
     if (offsetDir.lengthSq() < 0.01) {
       offsetDir.set(1, 0.45, 1);
     }
     offsetDir.normalize();
 
-    const dist = Math.min(Math.max(maxDim * distanceScale, 2.2), 14);
+    const dist = Math.min(Math.max(maxDim * distanceScale, 1.85), 14.5);
     this.goalTarget.copy(center);
     this.goalPos.copy(center).addScaledVector(offsetDir, dist);
-    this.goalPos.y = Math.max(this.goalPos.y, 0.45);
+    this.goalPos.y = Math.max(this.goalPos.y, 0.35);
     this.goalFov = 42;
     this.isTransitioning = true;
     this.sceneManager.requestRender();
   }
 
+  public focusWorldPoint(point: THREE.Vector3, distance = 1.95): void {
+    const offsetDir = this.camera.position.clone().sub(this.controls.target);
+    if (offsetDir.lengthSq() < 0.01) {
+      offsetDir.set(1, 0.35, 1);
+    }
+    offsetDir.normalize();
+
+    this.goalTarget.copy(point);
+    this.goalPos.copy(point).addScaledVector(offsetDir, distance);
+    this.goalPos.y = Math.max(this.goalPos.y, 0.32);
+    this.goalFov = 40;
+    this.isTransitioning = true;
+    this.sceneManager.requestRender();
+  }
+
   public resetCamera(): void {
-    this.applyPreset('exterior');
+    this.applyPreset('three-quarter');
   }
 
   private update(dt: number): boolean {
     let active = false;
 
     if (this.isTransitioning) {
-      const lambda = 7.5;
+      const lambda = 7.8;
       this.camera.position.x = THREE.MathUtils.damp(this.camera.position.x, this.goalPos.x, lambda, dt);
       this.camera.position.y = THREE.MathUtils.damp(this.camera.position.y, this.goalPos.y, lambda, dt);
       this.camera.position.z = THREE.MathUtils.damp(this.camera.position.z, this.goalPos.z, lambda, dt);

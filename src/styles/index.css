@@ -13,7 +13,14 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
+    --bg-canvas: #F4F3EF;
+    --bg-panel: #FFFFFF;
+    --bg-subtle: #FAF9F6;
+    --ink-primary: #181A1E;
+    --ink-secondary: #525866;
+    --border-hairline: #D8D5CD;
+    --accent-orange: #FF4D1C;
   }
 
   html,
@@ -24,8 +31,8 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background-color: #0c1015;
-    color: #e6ebf2;
+    background-color: #F4F3EF;
+    color: #181A1E;
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
@@ -42,53 +49,54 @@
 
 .font-mono-tech {
   font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Slim technical scrollbar inside drawers */
+/* Technical thin scrollbar for light engineering panels */
 .tech-scroll::-webkit-scrollbar {
   width: 5px;
   height: 5px;
 }
 
 .tech-scroll::-webkit-scrollbar-track {
-  background: rgba(15, 20, 28, 0.6);
+  background: #F4F3EF;
 }
 
 .tech-scroll::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.28);
-  border-radius: 3px;
+  background: #C7C3B8;
+  border-radius: 1px;
 }
 
 .tech-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(217, 155, 38, 0.55);
+  background: #FF4D1C;
 }
 
-/* Custom precision range input */
+/* Precision engineering range slider */
 input[type="range"].tech-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
-  background: #273140;
-  border-radius: 2px;
+  height: 3px;
+  background: #D8D5CD;
+  border-radius: 0px;
   outline: none;
 }
 
 input[type="range"].tech-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 13px;
-  height: 13px;
-  border-radius: 2px;
-  background: #d99b26;
+  width: 12px;
+  height: 12px;
+  border-radius: 1px;
+  background: #FF4D1C;
   cursor: pointer;
-  border: 1px solid #f5d083;
+  border: 1px solid #181A1E;
 }
 
 input[type="range"].tech-slider::-moz-range-thumb {
-  width: 13px;
-  height: 13px;
-  border-radius: 2px;
-  background: #d99b26;
+  width: 12px;
+  height: 12px;
+  border-radius: 1px;
+  background: #FF4D1C;
   cursor: pointer;
-  border: 1px solid #f5d083;
+  border: 1px solid #181A1E;
 }

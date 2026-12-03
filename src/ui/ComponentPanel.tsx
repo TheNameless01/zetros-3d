@@ -1,15 +1,20 @@
-import React from 'react';
 import {
   AlertTriangle,
-  Box,
+  BookOpen,
+  Crosshair,
   Droplets,
-  Filter,
-  Info,
-  MapPin,
+  Eye,
+  Filter as FilterIcon,
+  Focus,
+  GitBranch,
+  Layers,
+  RotateCcw,
   Wrench,
   X,
 } from 'lucide-react';
 import { ZETROS_COMPONENTS } from '../data/components/zetrosComponents';
+import { MAINTENANCE_MARKERS } from '../data/components/maintenanceMarkers';
+import { getRelatedEdgesForComponent } from '../data/relationships/systemRelationships';
 import {
   FILTER_BY_ID,
   FLUID_BY_ID,
@@ -17,337 +22,444 @@ import {
   RESEARCH_GREASE_SCENARIOS,
   getLubricationCountsSummary,
 } from '../data/researchAdapter';
-import { TRANSLATIONS } from '../data/translations/i18n';
+import type { UIStrings } from '../data/translations/i18n';
 import type {
-  AssetSlotStatus,
+  AccuracyClass,
+  AssemblyGroupId,
   Language,
-  LubricationPointRecord,
   LubeCategoryCode,
+  LubricationPointRecord,
 } from '../data/types';
 
 interface ComponentPanelProps {
-  lang: Language;
+  t: UIStrings;
+  language: Language;
   selectedComponentId: string | null;
-  assetSlots: AssetSlotStatus[];
+  selectedMarkerId: string | null;
+  isolatedAssemblyId: AssemblyGroupId | null;
+  xrayMode: boolean;
+  relationshipMode: boolean;
+  subsystemExplodeFactor: number;
   onCloseSelection: () => void;
   onSelectComponent: (componentId: string) => void;
+  onFocusSelected: () => void;
+  onToggleIsolate: (assemblyId: AssemblyGroupId) => void;
+  onToggleXRay: () => void;
+  onToggleRelationshipMode: () => void;
+  onSubsystemExplodeChange: (assemblyId: AssemblyGroupId, factor: number) => void;
+  onOpenRelatedLesson: (componentId: string) => void;
+  onReturnFullTruck: () => void;
 }
 
-const CONFIDENCE_STYLE: Record<'VERIFIED' | 'VARIANT-DEPENDENT' | 'UNCONFIRMED', string> = {
-  VERIFIED: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
-  'VARIANT-DEPENDENT': 'bg-amber-500/15 text-amber-300 border-amber-500/35',
-  UNCONFIRMED: 'bg-rose-500/15 text-rose-300 border-rose-500/35',
+const ACCURACY_BADGE_STYLE: Record<AccuracyClass, string> = {
+  Documented: 'border-[#059669] bg-[#ECFDF5] text-[#065F46]',
+  Illustrative: 'border-[#2563EB] bg-[#EFF6FF] text-[#1E40AF]',
+  Approximate: 'border-[#64748B] bg-[#F8FAFC] text-[#334155]',
+  Conditional: 'border-[#D97706] bg-[#FFFBEB] text-[#92400E]',
+  Unverified: 'border-[#DC2626] bg-[#FEF2F2] text-[#991B1B]',
 };
 
-const LUBE_CAT_STYLE: Record<LubeCategoryCode, string> = {
-  A: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
-  B: 'bg-sky-500/15 text-sky-300 border-sky-500/35',
-  C: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
-  D: 'bg-slate-500/20 text-slate-300 border-slate-500/35',
-  E: 'bg-zinc-600/20 text-zinc-300 border-zinc-500/35',
-};
+const LUBE_ORDER: LubeCategoryCode[] = ['A', 'B', 'C', 'D', 'E'];
 
-export const ComponentPanel: React.FC<ComponentPanelProps> = ({
-  lang,
+export function ComponentPanel({
+  t,
+  language,
   selectedComponentId,
-  assetSlots,
+  selectedMarkerId,
+  isolatedAssemblyId,
+  xrayMode,
+  relationshipMode,
+  subsystemExplodeFactor,
   onCloseSelection,
   onSelectComponent,
-}) => {
-  const t = TRANSLATIONS[lang];
-  const comp = selectedComponentId ? ZETROS_COMPONENTS[selectedComponentId] : undefined;
+  onFocusSelected,
+  onToggleIsolate,
+  onToggleXRay,
+  onToggleRelationshipMode,
+  onSubsystemExplodeChange,
+  onOpenRelatedLesson,
+  onReturnFullTruck,
+}: ComponentPanelProps) {
+  const comp = selectedComponentId ? ZETROS_COMPONENTS[selectedComponentId] : null;
+  const activeMarker = selectedMarkerId
+    ? MAINTENANCE_MARKERS.find((m) => m.markerId === selectedMarkerId) ?? null
+    : null;
   const lubeSummary = getLubricationCountsSummary();
 
   if (!comp) {
     return (
-      <aside className="pointer-events-auto w-88 max-w-[calc(100vw-2rem)] max-h-[calc(100vh-9.5rem)] flex flex-col bg-[#12171f]/95 border border-white/12 rounded-md shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-white/10 bg-[#161c26]">
-          <div className="flex items-center gap-2 min-w-0">
-            <Info className="w-4 h-4 text-amber-400 shrink-0" />
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-100 truncate">
-              {t.noComponentSelectedTitle}
-            </h2>
+      <aside className="tech-scroll flex h-full w-[335px] shrink-0 flex-col gap-3 overflow-y-auto border-s border-[#D8D5CD] bg-white p-3 text-[#181A1E]">
+        <div className="border-b border-[#D8D5CD] pb-2">
+          <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#FF4D1C]">
+            {t.inspectorTitle}
+          </div>
+          <h2 className="font-display text-lg font-bold tracking-tight">
+            {t.noComponentSelectedTitle}
+          </h2>
+          <p className="mt-1 text-[11.5px] leading-relaxed text-[#525866]">
+            {t.noComponentSelectedBody}
+          </p>
+        </div>
+
+        <div className="border border-[#D8D5CD] bg-[#FAF9F6] p-2.5">
+          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold">
+            <Wrench className="h-3.5 w-3.5 text-[#FF4D1C]" />
+            <span>{t.lubeSummaryTitle}</span>
+          </div>
+          <p className="mb-2 text-[10px] text-[#525866]">{t.lubeGovernanceNote}</p>
+          <div className="space-y-1">
+            {LUBE_ORDER.map((code) => (
+              <div
+                key={code}
+                className="flex items-center justify-between border border-[#ECEAE4] bg-white px-2 py-1 text-[10.5px]"
+              >
+                <span className="truncate font-medium">{t.lubeCategoryLabels[code]}</span>
+                <span className="font-mono-tech font-semibold text-[#FF4D1C]">
+                  {lubeSummary[code].physicalTotal}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto tech-scroll p-3.5 space-y-4 text-xs">
-          <p className="text-slate-300 leading-relaxed">{t.noComponentSelectedBody}</p>
-
-          <div className="p-2.5 rounded border border-amber-500/30 bg-amber-500/10 space-y-1">
-            <div className="flex items-center gap-1.5 font-semibold text-amber-300">
-              <Box className="w-3.5 h-3.5 shrink-0" />
-              <span>{t.blockoutNoticeTitle}</span>
-            </div>
-            <p className="text-[11px] text-amber-100/80 leading-relaxed">
-              {t.blockoutNoticeBody}
-            </p>
+        <div className="border border-[#D8D5CD] bg-[#FAF9F6] p-2.5">
+          <div className="mb-1.5 text-[11px] font-semibold">{t.greaseScenariosTitle}</div>
+          <div className="space-y-1">
+            {RESEARCH_GREASE_SCENARIOS.map((scn) => (
+              <div
+                key={scn.scenario_id}
+                className="flex items-center justify-between border border-[#ECEAE4] bg-white px-2 py-1 text-[10px]"
+              >
+                <span className="truncate pe-2 text-[#525866]">{scn.name}</span>
+                <span className="font-mono-tech shrink-0 font-bold text-[#181A1E]">
+                  {scn.total_actual_grease_nipples}
+                </span>
+              </div>
+            ))}
           </div>
-
-          <section className="space-y-2">
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              {t.lubeSummaryTitle}
-            </h3>
-            <p className="text-[11px] text-slate-400 leading-snug">{t.lubeGovernanceNote}</p>
-            <div className="space-y-1.5">
-              {(['A', 'B', 'C', 'D', 'E'] as LubeCategoryCode[]).map((cat) => {
-                const counts = lubeSummary[cat];
-                const clickableId =
-                  cat === 'A'
-                    ? 'ZET-LUBE-CAT-A'
-                    : cat === 'B'
-                      ? 'ZET-LUBE-CAT-B'
-                      : undefined;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    disabled={!clickableId}
-                    onClick={() => clickableId && onSelectComponent(clickableId)}
-                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded border text-start text-[11px] ${
-                      LUBE_CAT_STYLE[cat]
-                    } ${clickableId ? 'hover:brightness-125 cursor-pointer' : 'cursor-default opacity-90'}`}
-                  >
-                    <span className="truncate pe-2">{t.lubeCategoryLabels[cat]}</span>
-                    <span className="font-mono-tech font-semibold shrink-0">
-                      {cat === 'B'
-                        ? '0–32'
-                        : cat === 'A'
-                          ? `${counts.physicalTotal}`
-                          : `${counts.records} loc`}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          <section className="space-y-2">
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              {t.greaseScenariosTitle}
-            </h3>
-            <div className="space-y-1.5">
-              {RESEARCH_GREASE_SCENARIOS.slice(0, 5).map((sc) => (
-                <div
-                  key={sc.scenario_id}
-                  className="px-2.5 py-2 rounded border border-white/8 bg-[#0f141b] space-y-0.5"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-medium text-slate-200 truncate">{sc.configuration_tier}</span>
-                    <span className="font-mono-tech text-amber-300 font-semibold shrink-0">
-                      {sc.total_actual_grease_nipples} zerks
-                    </span>
-                  </div>
-                  <div className="text-[11px] text-slate-400">
-                    Cat A: {sc.category_a_confirmed_count} · Cat B: {sc.category_b_conditional_count} · Manual: 0
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="space-y-1.5 pt-1 border-t border-white/10">
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              {t.assetPipelineTitle}
-            </h3>
-            <p className="text-[11px] text-slate-400">{t.assetPipelineSummary}</p>
-            <div className="text-[11px] text-slate-500">
-              {assetSlots.length} assembly slots · {t.academyPlaceholderNote}
-            </div>
-          </section>
         </div>
       </aside>
     );
   }
 
-  const linkedFilters = comp.linkedFilterIds
-    .map((id) => FILTER_BY_ID.get(id))
-    .filter((f): f is NonNullable<typeof f> => Boolean(f));
-  const linkedFluids = comp.linkedFluidIds
-    .map((id) => FLUID_BY_ID.get(id))
-    .filter((f): f is NonNullable<typeof f> => Boolean(f));
-  const linkedLubes = comp.linkedLubeIds
-    .map((id) => LUBE_BY_ID.get(id))
-    .filter((l): l is LubricationPointRecord => Boolean(l));
+  const filters = comp.linkedFilterIds.map((id) => FILTER_BY_ID.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const fluids = comp.linkedFluidIds.map((id) => FLUID_BY_ID.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const lubes = comp.linkedLubeIds.map((id) => LUBE_BY_ID.get(id)).filter((x): x is LubricationPointRecord => Boolean(x));
 
-  const lubeByCategory = new Map<LubeCategoryCode, LubricationPointRecord[]>();
-  for (const rec of linkedLubes) {
-    const arr = lubeByCategory.get(rec.category_code) ?? [];
-    arr.push(rec);
-    lubeByCategory.set(rec.category_code, arr);
+  const lubesByCategory = new Map<LubeCategoryCode, LubricationPointRecord[]>();
+  for (const r of lubes) {
+    const arr = lubesByCategory.get(r.category_code) ?? [];
+    arr.push(r);
+    lubesByCategory.set(r.category_code, arr);
   }
 
+  const relationships = getRelatedEdgesForComponent(comp.componentId);
+  const isIsolated = isolatedAssemblyId === comp.assemblyId;
+
   return (
-    <aside className="pointer-events-auto w-96 max-w-[calc(100vw-2rem)] max-h-[calc(100vh-9.5rem)] flex flex-col bg-[#12171f]/95 border border-white/12 rounded-md shadow-2xl overflow-hidden">
-      <div className="flex items-start justify-between gap-2 px-3.5 py-2.5 border-b border-white/10 bg-[#161c26]">
-        <div className="min-w-0 space-y-1">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-mono-tech text-[10px] px-1.5 py-0.5 rounded-sm bg-white/8 text-slate-300 border border-white/10">
-              {comp.componentId}
-            </span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded-sm bg-amber-500/15 text-amber-300 border border-amber-500/35 font-medium">
-              {comp.geometryStatus === 'BLOCKOUT' ? 'BLOCKOUT' : 'OEM GLB'}
-            </span>
-            <span
-              className={`text-[10px] px-1.5 py-0.5 rounded-sm border font-medium ${
-                CONFIDENCE_STYLE[comp.confidence]
-              }`}
-            >
-              {t.confidenceLabels[comp.confidence]}
-            </span>
+    <aside className="tech-scroll flex h-full w-[335px] shrink-0 flex-col gap-2.5 overflow-y-auto border-s border-[#D8D5CD] bg-white p-3 text-[#181A1E]">
+      {/* 1. Identification Header */}
+      <div className="border-b border-[#D8D5CD] pb-2">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="font-mono-tech bg-[#181A1E] px-1.5 py-0.5 text-[9.5px] font-semibold text-white">
+                {comp.componentId}
+              </span>
+              <span
+                className={`border px-1.5 py-0.5 text-[9.5px] font-semibold ${ACCURACY_BADGE_STYLE[comp.accuracyClass]}`}
+              >
+                {t.accuracyLabels[comp.accuracyClass]}
+              </span>
+            </div>
+            <h2 className="font-display mt-1 text-[17px] font-bold leading-tight text-[#181A1E]">
+              {comp.name[language]}
+            </h2>
+            <div className="font-mono-tech text-[10px] text-[#525866]">
+              {comp.assemblyId} ← {comp.parentAssemblyId} · {comp.categoryLabel[language]}
+            </div>
           </div>
-          <h2 className="text-sm font-semibold text-white leading-snug">{comp.name[lang]}</h2>
-          <div className="text-[11px] text-slate-400">{comp.subsystemLabel[lang]}</div>
+          <button
+            type="button"
+            onClick={onCloseSelection}
+            title={t.closeInspector}
+            className="rounded-[2px] border border-[#D8D5CD] p-1 text-[#525866] hover:border-[#181A1E] hover:text-[#181A1E]"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={onCloseSelection}
-          className="p-1 text-slate-400 hover:text-white hover:bg-white/8 rounded transition-colors shrink-0"
-          aria-label={t.closeInspector}
-        >
-          <X className="w-4 h-4" />
-        </button>
+
+        {/* Highlighted 3D Maintenance Marker Callout */}
+        {activeMarker && (
+          <div className="mt-2 border border-[#FF4D1C] bg-[#FFF3EE] p-2 text-[10.5px]">
+            <div className="font-mono-tech font-bold text-[#FF4D1C]">
+              PIN: {activeMarker.lubeId ?? activeMarker.filterId ?? activeMarker.markerId}
+            </div>
+            <div className="font-semibold text-[#181A1E]">{activeMarker.title[language]}</div>
+            <div className="text-[#525866]">{activeMarker.subtitle[language]}</div>
+          </div>
+        )}
       </div>
 
-      <div className="flex-1 overflow-y-auto tech-scroll p-3.5 space-y-3.5 text-xs">
-        <p className="text-slate-200 leading-relaxed">{comp.summary[lang]}</p>
-
-        <div className="p-2.5 rounded border border-white/8 bg-[#0f141b] space-y-1.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
-            <MapPin className="w-3.5 h-3.5 shrink-0" />
-            <span>{t.exactLocation}</span>
-          </div>
-          <p className="text-[11px] text-slate-300 leading-relaxed">{comp.exactLocation}</p>
+      {/* 2. Quick Actions & Subsystem Explosion */}
+      <div className="space-y-1.5 border border-[#D8D5CD] bg-[#FAF9F6] p-2">
+        <div className="grid grid-cols-3 gap-1 text-[10px] font-semibold">
+          <button
+            type="button"
+            onClick={onFocusSelected}
+            className="flex items-center justify-center gap-1 rounded-[2px] border border-[#D8D5CD] bg-white py-1 hover:border-[#FF4D1C] hover:text-[#FF4D1C]"
+          >
+            <Focus className="h-3 w-3" />
+            <span>{t.focusCamera}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onToggleIsolate(comp.assemblyId)}
+            className={`flex items-center justify-center gap-1 rounded-[2px] border py-1 ${
+              isIsolated
+                ? 'border-[#FF4D1C] bg-[#FF4D1C] text-white'
+                : 'border-[#D8D5CD] bg-white hover:border-[#181A1E]'
+            }`}
+          >
+            <Crosshair className="h-3 w-3" />
+            <span>{isIsolated ? t.unisolate : t.isolate}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onToggleXRay}
+            className={`flex items-center justify-center gap-1 rounded-[2px] border py-1 ${
+              xrayMode
+                ? 'border-[#FF4D1C] bg-[#FF4D1C] text-white'
+                : 'border-[#D8D5CD] bg-white hover:border-[#181A1E]'
+            }`}
+          >
+            <Eye className="h-3 w-3" />
+            <span>{t.xrayLabel}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onToggleRelationshipMode}
+            className={`flex items-center justify-center gap-1 rounded-[2px] border py-1 ${
+              relationshipMode
+                ? 'border-[#FF4D1C] bg-[#FF4D1C] text-white'
+                : 'border-[#D8D5CD] bg-white hover:border-[#181A1E]'
+            }`}
+          >
+            <GitBranch className="h-3 w-3" />
+            <span>{t.relationshipModeLabel}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenRelatedLesson(comp.componentId)}
+            className="flex items-center justify-center gap-1 rounded-[2px] border border-[#D8D5CD] bg-white py-1 hover:border-[#FF4D1C] hover:text-[#FF4D1C]"
+          >
+            <BookOpen className="h-3 w-3" />
+            <span>{t.openLessonBtn}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onReturnFullTruck}
+            className="flex items-center justify-center gap-1 rounded-[2px] border border-[#D8D5CD] bg-white py-1 hover:border-[#181A1E]"
+          >
+            <RotateCcw className="h-3 w-3" />
+            <span>{t.returnCompleteBtn}</span>
+          </button>
         </div>
 
-        <div className="space-y-1">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            {t.technicalSpecs}
-          </div>
-          <p className="text-[11px] text-slate-200 leading-relaxed bg-[#0f141b] p-2.5 rounded border border-white/8">
-            {comp.technicalSpecs}
-          </p>
+        {/* Subsystem Explode Slider */}
+        <div className="flex items-center gap-2 pt-1">
+          <Layers className="h-3 w-3 shrink-0 text-[#FF4D1C]" />
+          <span className="text-[10px] font-medium text-[#525866]">{t.subsystemExplodeLabel}</span>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={Math.round(subsystemExplodeFactor * 100)}
+            onChange={(e) => onSubsystemExplodeChange(comp.assemblyId, Number(e.target.value) / 100)}
+            className="tech-slider flex-1"
+          />
+          <span className="font-mono-tech w-8 text-end text-[10px] font-semibold">
+            {Math.round(subsystemExplodeFactor * 100)}%
+          </span>
         </div>
+      </div>
 
-        <div className="space-y-1">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            <Wrench className="w-3.5 h-3.5 shrink-0 text-slate-400" />
-            <span>{t.inspectionProcedure}</span>
+      {/* 3. Overview & Mechanical Function */}
+      <div className="space-y-2 border border-[#D8D5CD] bg-[#FAF9F6] p-2.5 text-[11px]">
+        <div>
+          <div className="font-mono-tech text-[9.5px] uppercase tracking-wider text-[#525866]">
+            {t.overviewHeading}
           </div>
-          <p className="text-[11px] text-slate-300 leading-relaxed">{comp.inspectionProcedure}</p>
+          <p className="mt-0.5 leading-relaxed text-[#181A1E]">{comp.summary[language]}</p>
         </div>
-
-        <div className="p-2.5 rounded border border-rose-500/35 bg-rose-500/10 space-y-1">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-rose-300">
-            <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-            <span>{t.safetyWarnings}</span>
+        <div className="border-t border-[#ECEAE4] pt-1.5">
+          <div className="font-mono-tech text-[9.5px] uppercase tracking-wider text-[#525866]">
+            {t.mechanicalFunctionHeading}
           </div>
-          <p className="text-[11px] text-rose-100/90 leading-relaxed">{comp.safetyPrecautions}</p>
+          <p className="mt-0.5 leading-relaxed text-[#525866]">{comp.mechanicalFunction[language]}</p>
         </div>
-
-        {linkedFilters.length > 0 && (
-          <div className="space-y-2 pt-1 border-t border-white/10">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-sky-300">
-              <Filter className="w-3.5 h-3.5 shrink-0" />
-              <span>{t.linkedFilters}</span>
-            </div>
-            {linkedFilters.map((flt) => (
-              <div
-                key={flt.filter_id}
-                className="p-2.5 rounded border border-white/8 bg-[#0f141b] space-y-1"
-              >
-                <div className="font-medium text-slate-100">
-                  {lang === 'fr' ? flt.name_fr : lang === 'ar' ? flt.name_ar : flt.name_en}
-                </div>
-                <div className="font-mono-tech text-[10px] text-amber-300">
-                  MANN: {flt.mann_filter_pn} · HIFI: {flt.hifi_filter_pn}
-                </div>
-                <div className="font-mono-tech text-[10px] text-slate-400">
-                  MB OEM: {flt.mb_oem_part_numbers.join(', ')}
-                </div>
-                <div className="text-[11px] text-slate-400">{flt.dimensions_mm}</div>
-              </div>
-            ))}
+        {comp.configurationNote && (
+          <div className="border border-[#D97706]/50 bg-[#FFFBEB] p-1.5 text-[10px] text-[#92400E]">
+            {comp.configurationNote[language]}
           </div>
         )}
+      </div>
 
-        {linkedFluids.length > 0 && (
-          <div className="space-y-2 pt-1 border-t border-white/10">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
-              <Droplets className="w-3.5 h-3.5 shrink-0" />
-              <span>{t.linkedFluids}</span>
+      {/* 4. Structured Technical Specifications */}
+      <div className="border border-[#D8D5CD] bg-white p-2.5 text-[10.5px]">
+        <div className="font-mono-tech mb-1.5 text-[9.5px] uppercase tracking-wider text-[#525866]">
+          {t.technicalSpecsHeading}
+        </div>
+        <dl className="space-y-1">
+          {[
+            [t.specDimensions, comp.structuredSpecs.dimensions],
+            [t.specWeight, comp.structuredSpecs.weight],
+            [t.specMaterial, comp.structuredSpecs.material],
+            [t.specCapacity, comp.structuredSpecs.capacity],
+            [t.specOperating, comp.structuredSpecs.operatingSpec],
+          ].map(([label, val]) => (
+            <div key={label} className="grid grid-cols-3 gap-2 border-b border-[#F4F3EF] pb-1 last:border-b-0 last:pb-0">
+              <dt className="font-medium text-[#525866]">{label}</dt>
+              <dd className="font-mono-tech col-span-2 text-[#181A1E]">
+                {val === 'Not documented' ? t.notDocumented : val}
+              </dd>
             </div>
-            {linkedFluids.map((fld) => (
-              <div
-                key={fld.fluid_id}
-                className="p-2.5 rounded border border-white/8 bg-[#0f141b] space-y-1"
-              >
-                <div className="font-medium text-slate-100">
-                  {lang === 'fr'
-                    ? fld.system_name_fr
-                    : lang === 'ar'
-                      ? fld.system_name_ar
-                      : fld.system_name_en}
-                </div>
-                <div className="text-[11px] text-emerald-300 font-medium">{fld.mb_bevo_spec}</div>
-                <div className="text-[11px] text-slate-300">{fld.documented_capacity}</div>
-                <div className="text-[10px] text-slate-400">{fld.level_inspection_point}</div>
-              </div>
-            ))}
+          ))}
+        </dl>
+      </div>
+
+      {/* 5. Mechanical Relationships */}
+      {relationships.length > 0 && (
+        <div className="border border-[#D8D5CD] bg-[#FAF9F6] p-2.5 text-[10.5px]">
+          <div className="font-mono-tech mb-1.5 flex items-center gap-1 text-[9.5px] uppercase tracking-wider text-[#525866]">
+            <GitBranch className="h-3 w-3 text-[#FF4D1C]" />
+            <span>{t.relationshipsHeading}</span>
           </div>
-        )}
-
-        {linkedLubes.length > 0 && (
-          <div className="space-y-2 pt-1 border-t border-white/10">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
-              {t.linkedLubrication}
-            </div>
-            {(['A', 'B', 'C', 'D', 'E'] as LubeCategoryCode[]).map((cat) => {
-              const items = lubeByCategory.get(cat);
-              if (!items || items.length === 0) return null;
+          <div className="space-y-1">
+            {relationships.map((rel) => {
+              const targetId =
+                rel.fromComponentId === comp.componentId ? rel.toComponentId : rel.fromComponentId;
+              const targetComp = ZETROS_COMPONENTS[targetId];
               return (
-                <div key={cat} className="space-y-1">
-                  <div
-                    className={`px-2 py-1 rounded-sm border text-[10px] font-semibold ${LUBE_CAT_STYLE[cat]}`}
-                  >
-                    {t.lubeCategoryLabels[cat]} ({items.length})
+                <button
+                  key={rel.id}
+                  type="button"
+                  onClick={() => onSelectComponent(targetId)}
+                  className="w-full rounded-[2px] border border-[#D8D5CD] bg-white px-2 py-1 text-start transition-colors hover:border-[#FF4D1C]"
+                >
+                  <div className="flex items-center justify-between text-[10px] font-semibold text-[#181A1E]">
+                    <span className="truncate">{targetComp ? targetComp.name[language] : targetId}</span>
+                    <span className="font-mono-tech ms-1 text-[9px] text-[#FF4D1C]">→</span>
                   </div>
-                  <div className="space-y-1">
-                    {items.map((item) => (
-                      <div
-                        key={item.unique_id}
-                        className="px-2 py-1.5 rounded border border-white/6 bg-[#0f141b] space-y-0.5"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-medium text-slate-200">
-                            {lang === 'fr'
-                              ? item.component_fr
-                              : lang === 'ar'
-                                ? item.component_ar
-                                : item.component_en}
-                          </span>
-                          <span className="font-mono-tech text-[10px] text-slate-400 shrink-0">
-                            {item.unique_id}
-                          </span>
-                        </div>
-                        <div className="text-[10px] text-slate-400">{item.lubricant_spec}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                  <div className="text-[9.5px] text-[#525866]">{rel.label[language]}</div>
+                </button>
               );
             })}
           </div>
-        )}
+        </div>
+      )}
 
-        <div className="pt-2 border-t border-white/10 text-[10px] text-slate-500 space-y-0.5">
-          <div>
-            {t.diagramReference}: <span className="font-mono-tech text-slate-300">{comp.diagramRef}</span>
-          </div>
-          <div>
-            {t.sourceProvenance}: {comp.sourceRef}
-          </div>
+      {/* 6. Maintenance & Safety */}
+      <div className="space-y-2 border border-[#D8D5CD] bg-[#FAF9F6] p-2.5 text-[10.5px]">
+        <div>
+          <span className="font-mono-tech text-[9.5px] uppercase text-[#525866]">{t.exactLocation}: </span>
+          <span>{comp.exactLocation}</span>
+        </div>
+        <div>
+          <span className="font-mono-tech text-[9.5px] uppercase text-[#525866]">{t.inspectionProcedure}: </span>
+          <span>{comp.inspectionProcedure}</span>
+        </div>
+        <div>
+          <span className="font-mono-tech text-[9.5px] uppercase text-[#525866]">{t.maintenanceOp}: </span>
+          <span>{comp.maintenanceOperation}</span>
+        </div>
+        <div className="flex gap-1.5 border border-[#DC2626]/40 bg-[#FEF2F2] p-1.5 text-[10px] text-[#991B1B]">
+          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <span>{comp.safetyPrecautions}</span>
+        </div>
+        <div className="font-mono-tech text-[9.5px] text-[#525866]">
+          {t.diagramReference}: {comp.diagramRef} · {comp.sourceRef}
         </div>
       </div>
+
+      {/* 7. Linked Filters / Fluids / Lubrication Categories A-E */}
+      {filters.length > 0 && (
+        <div className="border border-[#D8D5CD] bg-white p-2.5 text-[10.5px]">
+          <div className="mb-1.5 flex items-center gap-1 font-semibold">
+            <FilterIcon className="h-3.5 w-3.5 text-[#FF4D1C]" />
+            <span>{t.linkedFilters}</span>
+          </div>
+          <div className="space-y-1.5">
+            {filters.map((f) => (
+              <div key={f.filter_id} className="border border-[#ECEAE4] bg-[#FAF9F6] p-1.5">
+                <div className="font-semibold">
+                  {language === 'fr' ? f.name_fr : language === 'ar' ? f.name_ar : f.name_en}
+                </div>
+                <div className="font-mono-tech text-[9.5px] text-[#525866]">
+                  OEM: {f.mb_oem_part_numbers.join(', ') || t.notDocumented} · MANN: {f.mann_filter_pn} · HIFI: {f.hifi_filter_pn}
+                </div>
+                <div className="text-[9.5px] text-[#525866]">{f.replacement_interval}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {fluids.length > 0 && (
+        <div className="border border-[#D8D5CD] bg-white p-2.5 text-[10.5px]">
+          <div className="mb-1.5 flex items-center gap-1 font-semibold">
+            <Droplets className="h-3.5 w-3.5 text-[#0284C7]" />
+            <span>{t.linkedFluids}</span>
+          </div>
+          <div className="space-y-1.5">
+            {fluids.map((fl) => (
+              <div key={fl.fluid_id} className="border border-[#ECEAE4] bg-[#FAF9F6] p-1.5">
+                <div className="font-semibold">
+                  {language === 'fr' ? fl.system_name_fr : language === 'ar' ? fl.system_name_ar : fl.system_name_en}
+                </div>
+                <div className="font-mono-tech text-[9.5px] text-[#FF4D1C]">
+                  {fl.documented_capacity} · {fl.mb_bevo_spec}
+                </div>
+                <div className="text-[9.5px] text-[#525866]">
+                  {fl.level_inspection_point} · {fl.interval}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {lubes.length > 0 && (
+        <div className="border border-[#D8D5CD] bg-white p-2.5 text-[10.5px]">
+          <div className="mb-1 flex items-center gap-1 font-semibold">
+            <Wrench className="h-3.5 w-3.5 text-[#059669]" />
+            <span>{t.linkedLubrication}</span>
+          </div>
+          <p className="mb-2 text-[9.5px] text-[#525866]">{t.lubeGovernanceNote}</p>
+          <div className="space-y-2">
+            {LUBE_ORDER.filter((cat) => lubesByCategory.has(cat)).map((cat) => (
+              <div key={cat} className="space-y-1">
+                <div className="font-mono-tech text-[9.5px] font-bold text-[#181A1E]">
+                  {t.lubeCategoryLabels[cat]}
+                </div>
+                {lubesByCategory.get(cat)!.map((rec) => (
+                  <div key={rec.unique_id} className="border border-[#ECEAE4] bg-[#FAF9F6] p-1.5 text-[9.5px]">
+                    <div className="flex items-center justify-between gap-1 font-semibold">
+                      <span className="truncate">
+                        {language === 'fr' ? rec.component_fr : language === 'ar' ? rec.component_ar : rec.component_en}
+                      </span>
+                      <span className="font-mono-tech text-[#525866]">{rec.unique_id}</span>
+                    </div>
+                    <div className="text-[#525866]">
+                      {rec.lubricant_spec} · {rec.maintenance_interval} · {rec.status}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </aside>
   );
-};
+}

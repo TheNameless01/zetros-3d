@@ -1,0 +1,1403 @@
+# PROJECT: MERCEDES-BENZ ZETROS 2733A 6×6 — INTERACTIVE 3D TEARDOWN & MAINTENANCE ACADEMY
+
+## 1. YOUR ROLE
+
+Act as a senior Three.js developer, procedural 3D vehicle modeller, mechanical visualization specialist, automotive engineering educator and UI/UX designer.
+
+Your task is to DESIGN, IMPLEMENT, TEST AND DELIVER a polished, interactive 3D technical simulator representing the:
+
+**Mercedes-Benz Zetros 2733A 6×6 — 2013 — Model Series 949 — BM 949.066**
+
+This project must follow the level of detail, architectural discipline, visual ambition and functional completeness of our previous T-90S Interactive 3D Teardown & Learning Simulator.
+
+Primary architectural and interaction inspiration:
+
+https://github.com/elvarofficial/teardown
+
+Study its architecture and interaction concepts. Respect its license. Do not blindly copy its source code or assets.
+
+This is not a static 3D viewer, a presentation or a collection of decorative buttons.
+
+It must be a functional educational simulator in which users can:
+
+- Explore a complete 3D Zetros.
+- Inspect individual mechanical components.
+- Navigate through mechanical assemblies.
+- Explode and isolate assemblies.
+- Visualize simplified internal structures.
+- Understand relationships between mechanical systems.
+- Follow structured maintenance lessons.
+- Locate lubrication points, filters, inspection locations and serviceable components.
+- Learn maintenance procedures using documented information.
+
+Every visible interactive control must perform a real function.
+
+Do not substitute screenshots, static illustrations or fake interactions for the actual 3D application.
+
+---
+
+## 2. NON-NEGOTIABLE TECHNICAL REQUIREMENTS
+
+### Deployment
+
+The final deliverable must be:
+
+- One self-contained HTML file.
+- All application HTML, CSS, JavaScript, data and UI logic contained in that file.
+- Three.js and other dependencies embedded or bundled for genuine offline operation.
+- No external GLB, GLTF, OBJ, FBX or other 3D model files required at runtime.
+- No external images required for the application to function.
+- No backend or database requirement.
+- No build process required for the end user.
+
+If embedding the Three.js runtime directly is impractical, investigate a reproducible bundling approach and explain the limitation before changing the deployment requirement.
+
+Do not claim the application is fully self-contained if it still depends on a CDN or external files.
+
+### Programming
+
+Use:
+
+- Three.js.
+- HTML5.
+- CSS3.
+- Modern JavaScript.
+- WebGL rendering.
+- THREE.Group for modular assemblies.
+- Raycasting for component selection.
+- OrbitControls or an equivalent camera implementation.
+- Procedural geometry for the vehicle and its components.
+- InstancedMesh for repetitive components where appropriate.
+
+Avoid unnecessary frameworks.
+
+Keep source code modular and readable even though the final deliverable is a single HTML file.
+
+---
+
+## 3. VEHICLE CONFIGURATION AND TECHNICAL ACCURACY
+
+Represent the 2013 Mercedes-Benz Zetros 2733A 6×6, Model Series 949, BM 949.066.
+
+Use the existing research workspace as the primary technical reference.
+
+Important research deliverables include:
+
+- `01_technical_research_report.md`
+- `02_component_inventory.json`
+- `03_multilingual_terminology.json`
+- `04_lubrication_points.json`
+- `05_filter_catalogue.json`
+- `06_fluids_and_lubricants.json`
+- `07_preventive_maintenance_schedule.json`
+- `08_technical_diagrams_and_images.json`
+- `09_source_bibliography.md`
+- `10_unresolved_technical_questions.md`
+- `17_final_lubrication_inventory.json`
+- `18_lubrication_academy_content.md`
+- `19_lubrication_training_checklist.md`
+- `20_lubrication_final_audit.md`
+- `21_grease_nipple_configuration_matrix.md`
+- `22_grease_nipple_count_scenarios.json`
+- `23_phase_1_8_evidence_report.md`
+
+Preserve the research and do not silently replace its information with assumptions.
+
+### Configuration rules
+
+The exact installed configuration may vary.
+
+Potential variants include:
+
+- OM 926 engine variants.
+- G131-9 manual transmission or optional Allison transmission.
+- Transfer case configuration.
+- Serviceable or maintenance-free propshaft assemblies.
+- Different axle and brake component configurations.
+- Optional trailer coupling equipment.
+- Optional auxiliary driveline equipment.
+
+Create a configuration-aware technical representation.
+
+Do not display incompatible transmission variants simultaneously as if both are fitted.
+
+Where the exact vehicle configuration is unknown:
+
+- Clearly identify the component as conditional.
+- Provide a configuration note.
+- Avoid claiming it is fitted to every vehicle.
+- Do not invent a VIN-specific configuration.
+
+### Accuracy classification
+
+Every technical component and technical statement must be classified as:
+
+1. Documented — supported by an identifiable source.
+2. Illustrative — simplified geometry used to explain a real system.
+3. Approximate — visually or dimensionally estimated.
+4. Conditional — depends on vehicle equipment or configuration.
+5. Unverified — insufficient evidence.
+
+Never present illustrative internal geometry as verified OEM construction.
+
+Never invent technical dimensions, weights, capacities, lubricant specifications, maintenance intervals or torque values.
+
+If information is unavailable, display:
+
+"Not documented"
+
+For important technical values, provide source identification and page or section references where available.
+
+---
+
+## 4. COMPLETE PROCEDURAL 3D VEHICLE MODEL
+
+The complete vehicle is mandatory.
+
+It must include the cabin, chassis, engine, drivetrain, six wheels and rear cargo platform.
+
+Do not build a bare chassis.
+
+Do not deliver a generic truck made from unrelated primitive boxes and cylinders.
+
+The model must have recognizable Zetros proportions, coherent mechanical relationships and carefully designed geometry.
+
+Use combinations of:
+
+- BoxGeometry.
+- CylinderGeometry.
+- SphereGeometry.
+- ExtrudeGeometry.
+- LatheGeometry.
+- Custom BufferGeometry.
+- Curved and tapered meshes.
+- Reusable geometry generators.
+- InstancedMesh.
+- Custom surface geometry.
+
+Use smooth surfaces, bevel-like transitions, carefully proportioned details and realistic industrial materials.
+
+The visual result must resemble a recognizable Mercedes-Benz Zetros, not a generic military truck.
+
+### A. CABIN ASSEMBLY
+
+Create an independent cabin assembly.
+
+Include:
+
+- Cabin main shell.
+- Front windshield.
+- Side windows.
+- Rear windows where applicable.
+- Doors.
+- Door handles.
+- Mirrors and mirror supports.
+- Roof structure.
+- Front grille.
+- Mercedes-Benz emblem representation.
+- Headlights.
+- Indicators.
+- Front bumper.
+- Steps and access handles.
+- Wheel arches.
+- Wipers.
+- Cabin-mounted equipment.
+- Interior dashboard.
+- Steering wheel.
+- Driver seat.
+- Passenger seat.
+- Instrument panel.
+- Pedals and control representations.
+
+Use accurate proportions based on available vehicle references.
+
+Do not use a simple rectangular box for the finished cabin.
+
+### B. CHASSIS ASSEMBLY
+
+Build the ladder-frame chassis.
+
+Include:
+
+- Two longitudinal frame rails.
+- Crossmembers.
+- Mounting brackets.
+- Engine mounting representations.
+- Transmission mounts.
+- Suspension mounting points.
+- Fuel tank supports.
+- Exhaust supports.
+- Cargo-platform supports.
+- Recovery and towing components where documented.
+
+The frame must have a coherent relationship with the axles, engine and cargo platform.
+
+### C. ENGINE ASSEMBLY
+
+Represent the OM 926 LA 7.2-litre inline-six diesel engine.
+
+Include educational geometry for:
+
+- Engine block.
+- Cylinder head.
+- Valve cover.
+- Intake system.
+- Turbocharger.
+- Exhaust manifold.
+- Oil filter.
+- Fuel filter.
+- Fuel injection equipment.
+- Alternator.
+- Starter.
+- Cooling connections.
+- Oil sump.
+- Belts and pulleys.
+- Associated accessories.
+
+The engine must be recognizable as a mechanical assembly.
+
+Do not invent detailed internal construction where documentation is unavailable.
+
+### D. TRANSMISSION AND DRIVELINE
+
+Create separate groups for:
+
+- Manual transmission configuration.
+- Optional automatic transmission configuration.
+- Transfer case.
+- Front propshaft.
+- Intermediate propshafts.
+- Rear propshafts.
+- Universal joints.
+- Sliding splines.
+- Differential assemblies.
+
+Only show the selected configuration as fitted.
+
+Alternative configurations may be inspected through a clearly identified configuration selector.
+
+### E. AXLES AND RUNNING GEAR
+
+This subsystem deserves particular visual attention.
+
+Represent:
+
+- Front steering axle.
+- First rear axle.
+- Second rear axle.
+- Six wheel positions.
+- Tires.
+- Rims.
+- Wheel hubs.
+- Planetary hub-reduction representations where applicable.
+- Differential housings.
+- Axle shafts.
+- Steering linkages.
+- Suspension components.
+- Leaf springs or applicable suspension arrangement.
+- Shock absorbers.
+- Brake drums and brake assemblies.
+- Propshaft connections.
+
+The wheels must be positioned correctly relative to the chassis and axle spacing.
+
+Do not create disconnected or floating components.
+
+### F. BRAKING SYSTEM
+
+Create an educational braking-system representation.
+
+Include documented and identifiable components such as:
+
+- Brake drums.
+- Brake shoes.
+- S-cam assemblies.
+- Slack adjusters where fitted.
+- Brake chambers.
+- Air lines.
+- Air reservoirs.
+- Associated valves and connections.
+
+Differentiate confirmed components from simplified educational representations.
+
+### G. COOLING AND EXHAUST
+
+Include:
+
+- Radiator.
+- Cooling fan.
+- Fan shroud.
+- Coolant hoses.
+- Expansion tank.
+- Intercooler where applicable.
+- Exhaust manifold.
+- Turbocharger connections.
+- Exhaust piping.
+- Silencer.
+- Exhaust outlet.
+
+### H. FUEL AND AUXILIARY SYSTEMS
+
+Include:
+
+- Fuel tank.
+- Fuel lines.
+- Fuel filters.
+- Fuel supply and return connections.
+- Battery compartment.
+- Electrical distribution representations.
+- Air intake system.
+- Air filtration.
+- Optional AdBlue/SCR equipment only where applicable.
+
+### I. REAR CARGO PLATFORM
+
+The rear cargo platform is mandatory.
+
+Include:
+
+- Platform floor.
+- Side panels.
+- Rear panel.
+- Front bulkhead.
+- Support structures.
+- Mounting brackets.
+- Hinges.
+- Latches.
+- Tie-down points.
+- Rear lighting.
+- Access and attachment features.
+
+Clearly distinguish standard documented structures from illustrative or body-builder-specific equipment.
+
+---
+
+## 5. MODULAR ASSEMBLY ARCHITECTURE
+
+Every major subsystem must have an independent THREE.Group.
+
+Create a central assembly registry.
+
+Each assembly must contain:
+
+- Unique ID.
+- English name.
+- French name.
+- Arabic name.
+- Parent assembly ID.
+- THREE.Group reference.
+- Original transform.
+- Explosion displacement vector.
+- Visibility state.
+- Isolation state.
+- Selection state.
+- Transparency state.
+- Educational metadata.
+- Technical specifications.
+- Source references.
+- Related component IDs.
+- Accuracy classification.
+
+Suggested top-level IDs:
+
+- cabin
+- cabin-interior
+- chassis
+- engine
+- cooling-system
+- fuel-system
+- exhaust-system
+- transmission
+- transfer-case
+- driveline
+- front-axle
+- rear-axle-1
+- rear-axle-2
+- braking-system
+- steering-system
+- suspension-system
+- electrical-system
+- cargo-platform
+- wheels
+
+All components must belong to the correct hierarchy.
+
+The application must maintain a consistent state across:
+
+- Selection.
+- Isolation.
+- Explosion.
+- X-ray.
+- Cutaway.
+- Camera focus.
+- Guided tours.
+- Maintenance lessons.
+- Component relationships.
+
+Never independently recreate the model when changing modes.
+
+---
+
+## 6. EXPLODED VIEW ENGINE
+
+Implement a functional explosion system.
+
+### Global explosion
+
+Provide a slider from:
+
+0% — Fully assembled.
+
+100% — Fully exploded.
+
+Intermediate values must produce smooth continuous displacement.
+
+Each assembly must have a predefined visual displacement vector.
+
+### Individual subsystem explosion
+
+Allow the user to explode only the selected subsystem.
+
+Other assemblies should retain their positions.
+
+### Animation requirements
+
+- Smooth interpolation.
+- Reversible animation.
+- No sudden position jumps.
+- No cumulative transform errors.
+- Preserve original positions.
+- Support interruption and reversal.
+- Restore original configuration reliably.
+
+Provide:
+
+- Explosion slider.
+- Play/pause.
+- Reset explosion.
+- Global/subsystem controls.
+
+The exploded view is an educational visualization, not a physically accurate disassembly procedure.
+
+---
+
+## 7. X-RAY, CUTAWAY AND ISOLATION
+
+Implement three distinct visualization features.
+
+### X-ray
+
+Make selected exterior assemblies semi-transparent while keeping internal assemblies visible.
+
+Transparency must be reversible.
+
+Correctly manage opacity, depth writing and material states.
+
+### Cutaway
+
+Provide an educational cutaway that exposes internal assemblies.
+
+Use controlled visibility or clipping techniques.
+
+Do not simply make every component transparent and call it a cutaway.
+
+### Isolation
+
+When a component or assembly is isolated:
+
+- Keep the selected assembly visible.
+- Hide unrelated assemblies.
+- Preserve original transforms and identity.
+- Allow restoration of the complete vehicle.
+
+All three modes must work together without corrupting scene state.
+
+---
+
+## 8. CAMERA SYSTEM
+
+Implement free camera navigation and predefined technical views.
+
+### Free navigation
+
+- Orbit.
+- Zoom.
+- Pan.
+- Smooth camera transitions.
+- Focus selected assembly.
+- Reset camera.
+
+### Predefined views
+
+- Front.
+- Rear.
+- Left.
+- Right.
+- Top.
+- Bottom.
+- Three-quarter perspective.
+- Cabin interior.
+- Engine.
+- Underside.
+- Front axle.
+- Rear axles.
+- Cargo platform.
+
+Camera transitions must be smooth.
+
+Selecting a subsystem should optionally focus the camera on its bounding box.
+
+Avoid unnecessary clipping through the vehicle.
+
+---
+
+## 9. INTERACTIVE COMPONENT SELECTION
+
+Implement real raycasting-based selection.
+
+When a user clicks a component:
+
+1. Identify the correct component and assembly.
+2. Highlight it.
+3. Display its inspector information.
+4. Optionally focus the camera.
+5. Show related assemblies.
+6. Display available actions.
+7. Show maintenance information if applicable.
+
+Provide:
+
+- Hover highlighting.
+- Selection highlighting.
+- Selection reset.
+- Component callout pins.
+- Leader lines.
+- Camera focus.
+- Component search.
+- Assembly tree navigation.
+
+Callout labels must remain attached to their corresponding 3D positions.
+
+Prevent selection conflicts between the 3D scene and UI controls.
+
+---
+
+## 10. COMPONENT INSPECTOR
+
+Create a professional technical inspector panel.
+
+Every selectable component should support English, French and Arabic metadata.
+
+### Identification
+
+- Component name.
+- Component ID.
+- Parent assembly.
+- Category.
+- Accuracy classification.
+
+### Overview
+
+Explain what the component represents.
+
+### Mechanical function
+
+Describe its engineering purpose and its relationship with other vehicle systems.
+
+### Technical specifications
+
+Display documented values where available:
+
+- Dimensions.
+- Weight.
+- Material.
+- Capacity.
+- Other relevant specifications.
+
+Unknown values must display "Not documented".
+
+### Relationships
+
+Display parent components, associated assemblies and mechanical relationships.
+
+### Maintenance
+
+Where applicable, display:
+
+- Inspection requirements.
+- Lubrication information.
+- Filter information.
+- Fluid information.
+- Service information.
+- Maintenance references.
+
+### Actions
+
+- Focus camera.
+- Inspect.
+- Isolate.
+- X-ray.
+- Show relationships.
+- Open maintenance lesson.
+- Return to complete vehicle.
+
+Do not display empty placeholder cards.
+
+---
+
+## 11. COMPONENT RELATIONSHIP MODE
+
+Implement a dedicated relationship visualization.
+
+When a user selects a component and activates Relationship Mode:
+
+- Highlight associated assemblies.
+- Display connecting lines or a relationship diagram.
+- Show the parent assembly.
+- Show associated systems.
+- Allow navigation between related components.
+
+Use actual component IDs from the central registry.
+
+Do not use decorative hardcoded diagrams disconnected from the model.
+
+Examples:
+
+- Engine and cooling system.
+- Engine and fuel system.
+- Engine and exhaust system.
+- Transmission and transfer case.
+- Transfer case and propshafts.
+- Propshafts and axles.
+- Axles and differential assemblies.
+- Steering and front axle.
+- Braking system and wheels.
+- Chassis and cargo platform.
+
+---
+
+## 12. MAINTENANCE ACADEMY
+
+This is one of the most important parts of the project.
+
+Create a complete technical training environment integrated with the 3D truck.
+
+The user should learn maintenance by exploring the actual corresponding 3D components.
+
+### Chapter 1 — Vehicle Familiarization
+
+- Complete vehicle overview.
+- Cabin.
+- Chassis.
+- Axle arrangement.
+- Engine location.
+- Driveline layout.
+- Cargo platform.
+- Main mechanical systems.
+
+### Chapter 2 — Engine and Powertrain
+
+- OM 926 LA architecture.
+- Engine components.
+- Engine oil system.
+- Cooling system.
+- Fuel system.
+- Air intake.
+- Turbocharger.
+- Transmission.
+- Transfer case.
+- Propshafts.
+
+### Chapter 3 — Lubrication System
+
+Use the existing research database.
+
+Teach:
+
+- What lubrication does.
+- Grease nipples.
+- Grease-gun identification.
+- Kingpin lubrication.
+- Propshaft U-joints.
+- Sliding splines.
+- Brake S-cam bearing brackets.
+- Steering joints where serviceable.
+- Trailer coupling where fitted.
+- Manual oiling locations.
+- Components that must not be greased.
+- Maintenance-free components.
+
+Use the actual research classification.
+
+Separate:
+
+A. Confirmed grease nipples.
+
+B. Configuration-dependent grease nipples.
+
+C. Manual oiling locations.
+
+D. Enclosed assemblies without accessible grease nipples.
+
+E. Maintenance-free components.
+
+Do not combine these categories.
+
+The research currently reports 10 confirmed physical grease nipples and conditional locations that depend on the installed configuration.
+
+The driver's reported 26–27 points are plausible but not confirmed for the specific vehicle.
+
+Never display 26–27 as the confirmed count for every Zetros.
+
+Show conditional fittings only when the corresponding configuration is selected.
+
+Each lubrication location must be selectable in the 3D model.
+
+When selected, display:
+
+- Unique ID.
+- Component name.
+- English, French and Arabic terminology.
+- Physical location.
+- Lubrication classification.
+- Lubricant specification, if verified.
+- Procedure, if documented.
+- Interval, if verified.
+- Source and confidence.
+- Important warnings.
+
+Unknown physical locations must remain clearly marked as unknown.
+
+### Chapter 4 — Filters
+
+Teach the identification and general purpose of:
+
+- Engine oil filter.
+- Fuel filters.
+- Air filters.
+- Other documented filtration components.
+
+For each filter display:
+
+- Location in the 3D model.
+- Function.
+- Catalogue reference.
+- Applicable configuration.
+- Replacement information, only when documented.
+- Source and confidence.
+
+Do not invent filter part numbers.
+
+### Chapter 5 — Fluids and Capacities
+
+Teach:
+
+- Engine oil.
+- Coolant.
+- Transmission oil.
+- Transfer-case oil.
+- Differential oil.
+- Hub oil.
+- Steering or hydraulic fluids where applicable.
+- Fuel.
+- AdBlue where fitted.
+
+The engine oil capacity of 27.5–29 litres is confirmed by the project owner and must be retained as dependent on sump configuration.
+
+For all other capacities, follow the research evidence.
+
+Clearly distinguish confirmed values, ranges, estimates and unknown capacities.
+
+Show the relevant fluid reservoir, housing or checking location in 3D.
+
+### Chapter 6 — Brakes, Axles and Suspension
+
+Teach:
+
+- Axle architecture.
+- Differential housings.
+- Hub reduction.
+- Brake assemblies.
+- S-cam mechanisms.
+- Air braking components.
+- Suspension components.
+- Steering components.
+- Inspection locations.
+
+Do not fabricate service limits or adjustment values.
+
+### Chapter 7 — Daily and Periodic Inspection
+
+Create structured inspection lessons based on the verified maintenance database.
+
+Include:
+
+- Visual exterior inspection.
+- Tire inspection.
+- Wheel and axle inspection.
+- Fluid leak inspection.
+- Engine compartment inspection.
+- Cooling system inspection.
+- Brake system inspection.
+- Lighting and electrical inspection.
+- Chassis inspection.
+- Cargo platform inspection.
+
+Separate daily checks from periodic workshop maintenance.
+
+Do not present generic recommendations as official Mercedes-Benz maintenance intervals.
+
+### Chapter 8 — Maintenance Procedures and Training
+
+Provide documented procedures where available.
+
+Each lesson should contain:
+
+1. Learning objective.
+2. Required component.
+3. Camera positioning.
+4. Highlighted 3D component.
+5. Technical explanation.
+6. Procedure steps.
+7. Warnings.
+8. Knowledge check.
+9. Completion status.
+
+Do not invent procedures for missing documentation.
+
+---
+
+## 13. MAINTENANCE LOCATION VISUALIZATION
+
+Implement a dedicated maintenance mode.
+
+When activated:
+
+- Highlight relevant components.
+- Display maintenance-location markers.
+- Allow users to filter by maintenance category.
+- Allow selection of individual points.
+- Show the associated technical record.
+- Focus the camera on the selected location.
+- Display configuration warnings.
+
+Filters should include:
+
+- Lubrication.
+- Filters.
+- Fluid checks.
+- Inspection.
+- Replacement.
+- Serviceable components.
+
+Use different visual marker styles for:
+
+- Confirmed locations.
+- Conditional locations.
+- Unknown locations.
+- Maintenance-free components.
+
+Do not display a conditional point as standard equipment.
+
+---
+
+## 14. BILINGUAL / TRILINGUAL INTERFACE
+
+Support three languages:
+
+- English.
+- French.
+- Arabic.
+
+Provide a clear EN / FR / عربي switch.
+
+Use a centralized translation dictionary.
+
+All interface labels, menus, tooltips, inspector fields, maintenance lessons, chapter titles and training descriptions must support all three languages.
+
+### Arabic requirements
+
+- Correct RTL layout.
+- Proper text alignment.
+- Proper font rendering.
+- Correct icon placement.
+- Reversed sidebar positioning where appropriate.
+- Correct mixed Arabic/English technical abbreviations.
+
+Changing language must not reset:
+
+- Camera.
+- Selected component.
+- Explosion progress.
+- Current lesson.
+- Inspection state.
+
+---
+
+## 15. GUIDED LEARNING SYSTEM
+
+Provide structured chapters and unrestricted exploration.
+
+Create:
+
+1. Complete Vehicle Overview.
+2. Cabin and Chassis.
+3. Engine and Powertrain.
+4. Cooling and Fuel Systems.
+5. Axles and Driveline.
+6. Braking and Suspension.
+7. Lubrication System.
+8. Filters and Fluids.
+9. Daily and Periodic Inspections.
+10. Complete Vehicle Maintenance Review.
+
+Each chapter must contain:
+
+- English, French and Arabic title.
+- Educational introduction.
+- Relevant component IDs.
+- Automatic camera positioning.
+- Component highlighting.
+- Optional explosion animation.
+- Inspector information.
+- Previous and Next navigation.
+- Chapter progress indicator.
+
+Users must be able to leave the guided tour at any time and explore freely.
+
+Returning to the lesson must not unnecessarily reset application state.
+
+---
+
+## 16. BOTTOM LEARNING TIMELINE
+
+Implement a persistent bottom timeline.
+
+It must display:
+
+- Chapter number.
+- Chapter title.
+- Lesson progress.
+- Previous.
+- Next.
+- Play/pause.
+- Timeline scrubber.
+
+Dragging the timeline must navigate between lessons.
+
+The timeline must remain synchronized with the actual learning engine.
+
+Do not implement a decorative slider disconnected from the lesson state.
+
+---
+
+## 17. TRAINING AND KNOWLEDGE CHECKS
+
+Implement actual interactive learning exercises.
+
+Examples:
+
+- Identify the engine oil filter.
+- Locate the transfer case.
+- Identify a confirmed grease nipple.
+- Distinguish a manual oiling point from a grease nipple.
+- Identify maintenance-free components.
+- Locate the front axle.
+- Identify the fuel filtration system.
+- Recognize the three axle positions.
+- Select the correct maintenance category.
+
+Include:
+
+- Multiple-choice questions.
+- Component identification exercises.
+- Inspection checklists.
+- Lesson completion tracking.
+- Feedback explaining correct answers.
+
+Do not mark a lesson complete merely because the user opened it.
+
+Store progress locally.
+
+---
+
+## 18. AUDIO SYSTEM
+
+Audio is optional.
+
+Provide:
+
+- Narration on/off.
+- Sound effects on/off.
+- Volume control.
+- Play/pause narration.
+
+Use browser-native speech synthesis where suitable.
+
+Support English, French and Arabic where available.
+
+Provide graceful fallbacks if a language voice is unavailable.
+
+No external audio assets should be required.
+
+The application must work perfectly with audio disabled.
+
+---
+
+## 19. VISUAL DESIGN SYSTEM
+
+Use the same design quality and professional technical presentation standards as the T-90 simulator.
+
+The interface should resemble a premium industrial engineering and maintenance training platform.
+
+### Visual direction
+
+- Off-white or light technical background.
+- Dark charcoal text.
+- Strong orange accent.
+- Fine technical gridlines.
+- Sharp rectangular panels.
+- Monospaced telemetry.
+- Small technical labels.
+- Clear engineering typography.
+- Subtle transitions.
+- Clean information hierarchy.
+
+Use:
+
+- Primary background: `#F4F3EF`
+- Primary accent: `#FF4D1C`
+
+Avoid:
+
+- Gaming HUD aesthetics.
+- Excessive gradients.
+- Neon colors.
+- Oversized rounded cards.
+- Excessive shadows.
+- Decorative animations.
+- Oversized UI panels that obscure the truck.
+
+### Screen layout
+
+TOP BAR:
+- Application identity.
+- Zetros designation.
+- Language switch.
+- Settings.
+
+LEFT SIDEBAR:
+- Assembly tree.
+- Mechanical systems.
+- Maintenance categories.
+- Search.
+
+CENTER:
+- Main 3D viewport.
+- Component pins.
+- Selection highlighting.
+- Camera controls.
+- Visualization modes.
+
+RIGHT SIDEBAR:
+- Component inspector.
+- Technical specifications.
+- Maintenance information.
+- Mechanical relationships.
+- Available actions.
+
+BOTTOM:
+- Learning timeline.
+- Lesson navigation.
+- Animation controls.
+
+The 3D viewport must occupy most of the screen.
+
+The truck must remain the main visual focus.
+
+---
+
+## 20. PERFORMANCE REQUIREMENTS
+
+The T-90S simulator is our performance benchmark.
+
+The Zetros must not be noticeably slower or less responsive than that application on the same machine and browser.
+
+Measure and optimize:
+
+- Frame rate.
+- Frame-time consistency.
+- Draw calls.
+- Triangle count.
+- Geometry count.
+- Texture memory where measurable.
+- Initial loading time.
+- Selection responsiveness.
+- Animation performance.
+
+Use:
+
+- Reusable geometries.
+- Reusable materials.
+- Instancing for repeated parts.
+- Efficient raycasting.
+- Efficient scene updates.
+- Progressive detail loading where appropriate.
+- Optimized shadows and lighting.
+- Correct resource disposal.
+
+Do not sacrifice all visual quality simply to improve performance.
+
+Avoid unnecessary geometry and duplicate meshes.
+
+Use requestAnimationFrame.
+
+Handle resizing and WebGL context errors.
+
+Provide a performance diagnostics panel during development.
+
+---
+
+## 21. IMPLEMENTATION PHASES
+
+Develop incrementally.
+
+Do not generate a superficial application in one rushed step.
+
+### PHASE 1 — FOUNDATION
+
+Implement:
+
+- Self-contained HTML structure.
+- Design system.
+- Three.js scene.
+- Camera.
+- Lighting.
+- Renderer.
+- Main interface.
+- Central application state.
+- Offline runtime.
+
+### PHASE 2 — COMPLETE VEHICLE MODEL
+
+Build the recognizable Zetros exterior and mechanical structure.
+
+Prioritize:
+
+- Cabin proportions.
+- Chassis.
+- Six-wheel configuration.
+- Axle positions.
+- Engine.
+- Driveline.
+- Rear cargo platform.
+
+Then add detailed mechanical assemblies.
+
+Do not declare the vehicle complete while it remains a primitive blockout.
+
+### PHASE 3 — ASSEMBLY ARCHITECTURE
+
+Implement:
+
+- Central registry.
+- Component hierarchy.
+- Component IDs.
+- Original transforms.
+- Technical metadata.
+- Configuration handling.
+
+### PHASE 4 — INTERACTION ENGINE
+
+Implement:
+
+- Raycasting.
+- Component selection.
+- Highlighting.
+- Explosion.
+- Subsystem explosion.
+- Isolation.
+- X-ray.
+- Cutaway.
+- Camera focusing.
+- Component relationships.
+
+### PHASE 5 — TECHNICAL DATABASE
+
+Integrate the existing research database.
+
+Implement:
+
+- Component information.
+- Technical specifications.
+- Filters.
+- Fluids.
+- Lubrication locations.
+- Maintenance references.
+- Configuration-dependent equipment.
+
+### PHASE 6 — MAINTENANCE ACADEMY
+
+Implement all maintenance chapters, visual locations, lessons, procedures, checklists and quizzes.
+
+### PHASE 7 — TRILINGUAL INTERFACE
+
+Implement English, French and Arabic.
+
+Test RTL behavior throughout the application.
+
+### PHASE 8 — FINAL POLISH
+
+Improve:
+
+- Visual quality.
+- Camera transitions.
+- Animations.
+- Lighting.
+- Materials.
+- Performance.
+- Error handling.
+- User experience.
+
+### PHASE 9 — TESTING AND DELIVERY
+
+Execute the acceptance tests.
+
+Fix errors before delivery.
+
+Deliver the complete self-contained HTML file.
+
+---
+
+## 22. ACCEPTANCE TESTS
+
+The application is not complete until these tests have been performed.
+
+### 3D MODEL
+
+1. HTML opens successfully.
+2. Complete Zetros vehicle appears.
+3. Cabin has recognizable Zetros proportions.
+4. Chassis is structurally coherent.
+5. Six wheels are correctly represented.
+6. Three axle positions are visible.
+7. Engine is represented as a coherent assembly.
+8. Driveline connects the relevant assemblies.
+9. Rear cargo platform is present.
+10. Internal educational assemblies are accessible.
+
+### INTERACTION
+
+11. Camera orbit works.
+12. Zoom and pan work.
+13. All predefined camera views work.
+14. Component selection works.
+15. Component information appears correctly.
+16. Global explosion works from 0% to 100%.
+17. Individual subsystem explosion works.
+18. Reset restores original transforms.
+19. Isolation works.
+20. X-ray works.
+21. Cutaway works.
+22. Relationship Mode works.
+
+### MAINTENANCE ACADEMY
+
+23. All maintenance chapters open.
+24. Lubrication locations are selectable.
+25. Confirmed and conditional points are distinguished.
+26. Manual oiling locations are not counted as grease nipples.
+27. Filter information is linked to the correct components.
+28. Fluid information shows the documented capacities and uncertainties.
+29. Inspection checklists work.
+30. Knowledge checks work.
+31. Lesson progress is saved locally.
+
+### LANGUAGE
+
+32. English interface works.
+33. French interface works.
+34. Arabic interface works with RTL.
+35. Language changes preserve application state.
+
+### DELIVERY
+
+36. Audio controls work or provide graceful fallbacks.
+37. Browser resizing does not break the viewport.
+38. No visible button is nonfunctional.
+39. No critical JavaScript errors occur.
+40. No mandatory external model or image assets.
+41. Application works without internet access.
+42. Performance is tested against the T-90 benchmark.
+43. No serious memory leaks during repeated mode changes.
+
+Report honestly which tests were actually executed and their results.
+
+Do not claim a test passed if it was not performed.
+
+---
+
+## 23. DEVELOPMENT RULES
+
+Mandatory rules:
+
+- Do not replace working functionality with placeholders.
+- Do not remove working functionality when adding features.
+- Do not rewrite the entire application unnecessarily.
+- Keep all component IDs consistent.
+- Keep the assembly hierarchy centralized.
+- Preserve original transforms.
+- Do not fabricate engineering specifications.
+- Do not silently mix incompatible vehicle variants.
+- Do not present conditional components as standard equipment.
+- Do not present approximate geometry as verified OEM geometry.
+- Do not create decorative controls with no functionality.
+- Do not claim completion before testing.
+- Do not sacrifice visual quality to produce a quick demo.
+- Preserve all existing research files.
+- Respect the primary reference repository's license.
+
+If a technical limitation arises, explain it and provide the best practical solution.
+
+After every development phase report:
+
+1. Files or sections modified.
+2. Features implemented.
+3. Tests performed.
+4. Known limitations.
+5. Remaining work.
+
+Prioritize a functioning, visually convincing simulator over decorative complexity.
+
+---
+
+## 24. FINAL DELIVERABLE
+
+Produce one complete self-contained file:
+
+`Zetros_2733A_6x6_Teardown_Maintenance_Academy.html`
+
+It must contain:
+
+- Complete interactive 3D Zetros.
+- Modular mechanical assemblies.
+- Component inspector.
+- Exploded views.
+- X-ray and cutaway.
+- Mechanical relationships.
+- Technical database.
+- Maintenance Academy.
+- Lubrication visualization.
+- Filters and fluid information.
+- Inspection lessons.
+- Training checklists and quizzes.
+- English, French and Arabic.
+- Offline operation.
+
+The user must be able to open the HTML file directly in a modern desktop browser and use the simulator without a backend, internet connection or installation.
+
+**BEGIN WITH PHASE 1.**
+
+First inspect the existing research and the Teardown reference architecture. Then begin implementing the actual application.
+
+Do not stop at recommendations, plans or architecture documents. Build, test and deliver the working application incrementally.

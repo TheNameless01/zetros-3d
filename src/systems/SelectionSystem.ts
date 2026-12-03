@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import type { SceneManager } from '../core/SceneManager';
 
-const SELECT_EMISSIVE = new THREE.Color('#d99b26');
-const HOVER_EMISSIVE = new THREE.Color('#4d7fb8');
+const SELECT_EMISSIVE = new THREE.Color('#FF4D1C');
+const HOVER_EMISSIVE = new THREE.Color('#2563eb');
+const RELATED_EMISSIVE = new THREE.Color('#d97706');
 
 export class SelectionSystem {
   private readonly sceneManager: SceneManager;
@@ -11,6 +12,7 @@ export class SelectionSystem {
 
   private selectedId: string | null = null;
   private hoveredId: string | null = null;
+  private relatedIds = new Set<string>();
 
   constructor(sceneManager: SceneManager) {
     this.sceneManager = sceneManager;
@@ -37,6 +39,21 @@ export class SelectionSystem {
     return groups && groups.length > 0 ? groups[0] : null;
   }
 
+  public getComponentWorldAnchor(componentId: string): THREE.Vector3 | null {
+    const obj = this.getPrimaryObject(componentId);
+    if (!obj) return null;
+    obj.updateWorldMatrix(true, true);
+    const box = new THREE.Box3().setFromObject(obj);
+    if (box.isEmpty()) {
+      const p = new THREE.Vector3();
+      obj.getWorldPosition(p);
+      return p;
+    }
+    const center = new THREE.Vector3();
+    box.getCenter(center);
+    return center;
+  }
+
   public setSelected(componentId: string | null): void {
     if (this.selectedId === componentId) return;
     this.selectedId = componentId;
@@ -46,6 +63,11 @@ export class SelectionSystem {
   public setHovered(componentId: string | null): void {
     if (this.hoveredId === componentId) return;
     this.hoveredId = componentId;
+    this.refreshHighlights();
+  }
+
+  public setRelatedIds(ids: string[]): void {
+    this.relatedIds = new Set(ids);
     this.refreshHighlights();
   }
 
@@ -69,7 +91,6 @@ export class SelectionSystem {
     for (const root of roots) {
       root.traverse((node) => {
         if (!(node instanceof THREE.Mesh)) return;
-        // Skip transparent ghost shells if currently ghosted by CutawaySystem
         if (node.userData?.isGhostedShell) return;
         if (this.highlightedMeshes.has(node)) return;
 
@@ -93,11 +114,16 @@ export class SelectionSystem {
   public refreshHighlights(): void {
     this.clearAllHighlights();
 
+    for (const relId of this.relatedIds) {
+      if (relId !== this.selectedId) {
+        this.applyTint(relId, RELATED_EMISSIVE, 0.34);
+      }
+    }
     if (this.hoveredId && this.hoveredId !== this.selectedId) {
-      this.applyTint(this.hoveredId, HOVER_EMISSIVE, 0.35);
+      this.applyTint(this.hoveredId, HOVER_EMISSIVE, 0.32);
     }
     if (this.selectedId) {
-      this.applyTint(this.selectedId, SELECT_EMISSIVE, 0.55);
+      this.applyTint(this.selectedId, SELECT_EMISSIVE, 0.48);
     }
 
     this.sceneManager.requestRender();
@@ -106,5 +132,6 @@ export class SelectionSystem {
   public dispose(): void {
     this.clearAllHighlights();
     this.componentGroups.clear();
+    this.relatedIds.clear();
   }
 }

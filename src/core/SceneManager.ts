@@ -3,6 +3,16 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 export type FrameTickCallback = (dt: number, elapsed: number) => boolean;
 
+export interface RenderDiagnostics {
+  fps: number;
+  frameTimeMs: number;
+  drawCalls: number;
+  triangles: number;
+  geometries: number;
+  textures: number;
+  isSoftwareGl: boolean;
+}
+
 function detectSoftwareGl(renderer: THREE.WebGLRenderer): boolean {
   try {
     const gl = renderer.getContext();
@@ -12,7 +22,7 @@ function detectSoftwareGl(renderer: THREE.WebGLRenderer): boolean {
       return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(name);
     }
   } catch {
-    // Ignore context query errors and default to hardware assumptions
+    // Ignore context query errors
   }
   return false;
 }
@@ -37,16 +47,21 @@ export class SceneManager {
   private contextLost = false;
   private resizeObserver: ResizeObserver | null = null;
 
+  // Performance telemetry
+  private frameCounter = 0;
+  private fpsAccum = 0;
+  private lastFps = 60;
+  private lastFrameMs = 16.6;
+
   constructor(container: HTMLElement) {
     this.container = container;
     const width = Math.max(container.clientWidth, 1);
     const height = Math.max(container.clientHeight, 1);
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color('#0c1015');
-    this.scene.fog = new THREE.Fog('#0c1015', 22, 54);
+    this.scene.background = new THREE.Color('#F4F3EF');
+    this.scene.fog = new THREE.Fog('#F4F3EF', 26, 62);
 
-    // Probe renderer capabilities safely
     const tempRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     this.isSoftwareGl = detectSoftwareGl(tempRenderer);
     tempRenderer.dispose();
@@ -60,89 +75,86 @@ export class SceneManager {
     this.renderer.setSize(width, height);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.08;
+    this.renderer.toneMappingExposure = 1.04;
     this.renderer.shadowMap.enabled = !this.isSoftwareGl;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.localClippingEnabled = true;
     this.renderer.domElement.style.display = 'block';
     this.renderer.domElement.style.width = '100%';
     this.renderer.domElement.style.height = '100%';
 
     container.appendChild(this.renderer.domElement);
 
-    // Offline procedural studio environment for metallic & glass PBR materials
+    // Offline procedural studio environment for metallic, painted, and glass PBR materials
     this.pmremGenerator = new THREE.PMREMGenerator(this.renderer);
     const roomEnv = new RoomEnvironment();
     this.envTarget = this.pmremGenerator.fromScene(roomEnv, 0.04);
     roomEnv.dispose();
     this.scene.environment = this.envTarget.texture;
-    this.scene.environmentIntensity = 0.65;
+    this.scene.environmentIntensity = 0.68;
 
     this.setupLighting();
-    this.setupWorkshopFloor();
+    this.setupTechnicalFloor();
     this.bindEvents();
   }
 
   private setupLighting(): void {
-    const hemi = new THREE.HemisphereLight(0xb2c8e8, 0x161c24, 0.85);
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xc8ccd4, 0.92);
     this.scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xfff5e4, 2.5);
-    keyLight.position.set(9.5, 13.5, 9.0);
+    const keyLight = new THREE.DirectionalLight(0xfffaf0, 2.35);
+    keyLight.position.set(10.5, 14.5, 9.5);
     keyLight.castShadow = !this.isSoftwareGl;
     if (keyLight.castShadow) {
       keyLight.shadow.mapSize.set(2048, 2048);
       keyLight.shadow.camera.near = 1;
-      keyLight.shadow.camera.far = 36;
-      keyLight.shadow.camera.left = -7.5;
-      keyLight.shadow.camera.right = 7.5;
-      keyLight.shadow.camera.top = 7.5;
-      keyLight.shadow.camera.bottom = -7.5;
+      keyLight.shadow.camera.far = 38;
+      keyLight.shadow.camera.left = -8.0;
+      keyLight.shadow.camera.right = 8.0;
+      keyLight.shadow.camera.top = 8.0;
+      keyLight.shadow.camera.bottom = -8.0;
       keyLight.shadow.bias = -0.0004;
       keyLight.shadow.normalBias = 0.025;
     }
     this.scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x76a2dc, 1.15);
-    rimLight.position.set(-10.0, 6.5, -10.5);
+    // Cool fill/rim light to carve metallic undercarriage & frame contours on light canvas
+    const rimLight = new THREE.DirectionalLight(0xc8daf0, 0.95);
+    rimLight.position.set(-10.5, 6.0, -10.0);
     this.scene.add(rimLight);
 
-    // Subtle underside fill light so propshafts, diffs, and S-cams remain readable in Underside view
-    const underFill = new THREE.DirectionalLight(0x9fb2c8, 0.42);
-    underFill.position.set(1.5, -4.0, 1.0);
+    // Underside bounce fill for clear reading of S-cams, diffs, and propshafts
+    const underFill = new THREE.DirectionalLight(0xeef2f7, 0.55);
+    underFill.position.set(1.5, -4.5, 1.0);
     this.scene.add(underFill);
   }
 
-  private setupWorkshopFloor(): void {
-    const floorGeo = new THREE.CircleGeometry(32, 64);
-    floorGeo.rotateX(-Math.PI / 2);
-    const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x11161e,
-      roughness: 0.92,
-      metalness: 0.08,
-      polygonOffset: true,
-      polygonOffsetFactor: 1,
-      polygonOffsetUnits: 1,
-    });
-    const floor = new THREE.Mesh(floorGeo, floorMat);
-    floor.position.y = -0.003;
-    floor.receiveShadow = !this.isSoftwareGl;
-    floor.name = 'workshop-floor';
-    this.scene.add(floor);
-    this.disposableResources.push(floorGeo, floorMat);
+  private setupTechnicalFloor(): void {
+    // Subtle studio shadow receiver matching #F4F3EF
+    const shadowGeo = new THREE.CircleGeometry(28, 64);
+    shadowGeo.rotateX(-Math.PI / 2);
+    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.14 });
+    const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
+    shadowPlane.position.y = -0.002;
+    shadowPlane.receiveShadow = !this.isSoftwareGl;
+    shadowPlane.name = 'studio-shadow-floor';
+    this.scene.add(shadowPlane);
+    this.disposableResources.push(shadowGeo, shadowMat);
 
-    const grid = new THREE.GridHelper(32, 32, 0x2f3c4e, 0x1a222d);
+    // Fine metric engineering gridlines (1 m major / 0.5 m feel)
+    const grid = new THREE.GridHelper(32, 32, 0xb8bcc4, 0xdcdddf);
     grid.position.y = 0.001;
     const gridMat = grid.material as THREE.Material | THREE.Material[];
+    const tuneGridMat = (m: THREE.Material) => {
+      m.transparent = true;
+      m.opacity = 0.65;
+    };
     if (Array.isArray(gridMat)) {
-      gridMat.forEach((m) => {
-        m.transparent = true;
-        m.opacity = 0.65;
-      });
+      gridMat.forEach(tuneGridMat);
     } else {
-      gridMat.transparent = true;
-      gridMat.opacity = 0.65;
+      tuneGridMat(gridMat);
     }
-    grid.name = 'workshop-grid';
+    grid.name = 'technical-grid';
     this.scene.add(grid);
     this.disposableResources.push(grid.geometry);
     if (Array.isArray(gridMat)) {
@@ -216,9 +228,19 @@ export class SceneManager {
     this.rafId = null;
     if (this.disposed || this.contextLost || !this.activeCamera) return;
 
-    const dt = Math.min((now - this.lastTime) / 1000, 0.05);
+    const rawDt = Math.max((now - this.lastTime) / 1000, 0.001);
+    const dt = Math.min(rawDt, 0.05);
     this.lastTime = now;
     this.elapsed += dt;
+
+    this.frameCounter += 1;
+    this.fpsAccum += rawDt;
+    if (this.fpsAccum >= 0.45) {
+      this.lastFps = Math.round(this.frameCounter / this.fpsAccum);
+      this.lastFrameMs = Number(((this.fpsAccum / this.frameCounter) * 1000).toFixed(1));
+      this.frameCounter = 0;
+      this.fpsAccum = 0;
+    }
 
     let keepAnimating = false;
     for (const cb of this.tickCallbacks) {
@@ -236,6 +258,19 @@ export class SceneManager {
       this.rafId = requestAnimationFrame(this.tick);
     }
   };
+
+  public getDiagnostics(): RenderDiagnostics {
+    const info = this.renderer.info;
+    return {
+      fps: this.lastFps,
+      frameTimeMs: this.lastFrameMs,
+      drawCalls: info.render.calls,
+      triangles: info.render.triangles,
+      geometries: info.memory.geometries,
+      textures: info.memory.textures,
+      isSoftwareGl: this.isSoftwareGl,
+    };
+  }
 
   public dispose(): void {
     this.disposed = true;

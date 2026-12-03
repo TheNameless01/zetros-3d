@@ -2,6 +2,7 @@ import * as THREE from 'three';
 
 export interface PickResult {
   componentId: string;
+  markerId?: string;
   object: THREE.Object3D;
 }
 
@@ -14,7 +15,7 @@ export class InteractionManager {
 
   private pointerDownPos = { x: 0, y: 0 };
   private lastHoverCheck = 0;
-  private currentHoverId: string | null = null;
+  private currentHoverKey: string | null = null;
 
   public onSelect?: (result: PickResult | null) => void;
   public onHover?: (result: PickResult | null) => void;
@@ -42,11 +43,15 @@ export class InteractionManager {
 
   private resolveComponentOwner(obj: THREE.Object3D | null): PickResult | null {
     let cur: THREE.Object3D | null = obj;
+    let markerId: string | undefined;
     while (cur) {
       if (!cur.visible) return null;
+      if (!markerId && typeof cur.userData?.markerId === 'string') {
+        markerId = cur.userData.markerId;
+      }
       const cid = cur.userData?.componentId as string | undefined;
       if (cid) {
-        return { componentId: cid, object: cur };
+        return { componentId: cid, markerId, object: cur };
       }
       cur = cur.parent;
     }
@@ -82,7 +87,6 @@ export class InteractionManager {
     if (e.button !== 0) return;
     const dx = e.clientX - this.pointerDownPos.x;
     const dy = e.clientY - this.pointerDownPos.y;
-    // Ignore orbit drags
     if (dx * dx + dy * dy > 25) return;
 
     const hit = this.raycastPick(e.clientX, e.clientY);
@@ -95,17 +99,17 @@ export class InteractionManager {
     this.lastHoverCheck = now;
 
     const hit = this.raycastPick(e.clientX, e.clientY);
-    const nextId = hit?.componentId ?? null;
-    if (nextId !== this.currentHoverId) {
-      this.currentHoverId = nextId;
-      this.domElement.style.cursor = nextId ? 'pointer' : 'grab';
+    const nextKey = hit ? `${hit.componentId}:${hit.markerId ?? ''}` : null;
+    if (nextKey !== this.currentHoverKey) {
+      this.currentHoverKey = nextKey;
+      this.domElement.style.cursor = nextKey ? 'pointer' : 'grab';
       this.onHover?.(hit);
     }
   };
 
   private handlePointerLeave = (): void => {
-    if (this.currentHoverId !== null) {
-      this.currentHoverId = null;
+    if (this.currentHoverKey !== null) {
+      this.currentHoverKey = null;
       this.domElement.style.cursor = 'grab';
       this.onHover?.(null);
     }

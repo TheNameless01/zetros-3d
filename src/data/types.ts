@@ -2,23 +2,82 @@ export type Language = 'en' | 'fr' | 'ar';
 
 export type ConfidenceLevel = 'VERIFIED' | 'VARIANT-DEPENDENT' | 'UNCONFIRMED';
 
+export type AccuracyClass =
+  | 'Documented'
+  | 'Illustrative'
+  | 'Approximate'
+  | 'Conditional'
+  | 'Unverified';
+
 export type LubeCategoryCode = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export type AssemblyGroupId =
-  | 'cab_and_hood'
-  | 'chassis_and_frame'
-  | 'powertrain'
-  | 'axles_suspension_wheels'
-  | 'cargo_platform'
-  | 'lubrication_markers';
+  | 'cabin'
+  | 'cabin-interior'
+  | 'chassis'
+  | 'engine'
+  | 'cooling-system'
+  | 'fuel-system'
+  | 'exhaust-system'
+  | 'transmission'
+  | 'transfer-case'
+  | 'driveline'
+  | 'front-axle'
+  | 'rear-axle-1'
+  | 'rear-axle-2'
+  | 'braking-system'
+  | 'steering-system'
+  | 'suspension-system'
+  | 'electrical-system'
+  | 'cargo-platform'
+  | 'wheels';
 
 export type CameraPresetId =
-  | 'exterior'
+  | 'three-quarter'
   | 'front'
   | 'rear'
-  | 'cabin'
+  | 'left'
+  | 'right'
+  | 'top'
+  | 'bottom'
+  | 'cabin-interior'
   | 'engine'
-  | 'underside';
+  | 'underside'
+  | 'front-axle'
+  | 'rear-axles'
+  | 'cargo-platform';
+
+export type MaintenanceCategoryFilter =
+  | 'all'
+  | 'lubrication'
+  | 'filters'
+  | 'fluids'
+  | 'inspection'
+  | 'replacement'
+  | 'serviceable';
+
+export type MarkerVerificationStyle =
+  | 'confirmed'
+  | 'conditional'
+  | 'unknown'
+  | 'maintenance-free'
+  | 'manual-oiling';
+
+export type EmissionVariant = 'euro3' | 'euro5';
+export type TransmissionVariant = 'g131-9' | 'allison-3000';
+export type LubeScenarioId =
+  | 'SCN-MIN-10'
+  | 'SCN-TYP-23'
+  | 'SCN-26-STEER'
+  | 'SCN-27-STEER'
+  | 'SCN-MAX-42';
+
+export interface VehicleConfiguration {
+  emissionVariant: EmissionVariant;
+  transmissionVariant: TransmissionVariant;
+  lubeScenarioId: LubeScenarioId;
+  trailerHitchEquipped: boolean;
+}
 
 export interface MultilingualText {
   en: string;
@@ -111,35 +170,54 @@ export interface GreaseScenario {
   included_record_ids: string[];
 }
 
+export interface StructuredTechnicalSpecs {
+  dimensions: string;
+  weight: string;
+  material: string;
+  capacity: string;
+  operatingSpec: string;
+}
+
 export interface VehicleComponentMeta {
   componentId: string;
   assemblyId: AssemblyGroupId;
+  parentAssemblyId: AssemblyGroupId | 'vehicle-root';
   researchSubsystemNo: number;
   name: MultilingualText;
   subsystemLabel: MultilingualText;
+  categoryLabel: MultilingualText;
+  accuracyClass: AccuracyClass;
   summary: MultilingualText;
+  mechanicalFunction: MultilingualText;
+  structuredSpecs: StructuredTechnicalSpecs;
   exactLocation: string;
   technicalSpecs: string;
   inspectionProcedure: string;
   maintenanceOperation: string;
   safetyPrecautions: string;
+  configurationNote?: MultilingualText;
   diagramRef: string;
   sourceRef: string;
   confidence: ConfidenceLevel;
-  geometryStatus: 'BLOCKOUT' | 'OEM_GLB';
+  maintenanceCategories: MaintenanceCategoryFilter[];
   linkedFilterIds: string[];
   linkedFluidIds: string[];
   linkedLubeIds: string[];
+  relatedComponentIds: string[];
   recommendedCameraPreset: CameraPresetId;
 }
 
 export interface AssemblyGroupMeta {
   id: AssemblyGroupId;
+  parentId: AssemblyGroupId | 'vehicle-root';
+  primaryComponentId: string;
   name: MultilingualText;
   description: MultilingualText;
-  glbSlotPath: string;
+  explodeVector: [number, number, number];
   defaultVisible: boolean;
+  supportsXRay: boolean;
   supportsCutaway: boolean;
+  accuracyClass: AccuracyClass;
 }
 
 export interface CameraPreset {
@@ -150,22 +228,85 @@ export interface CameraPreset {
   fov?: number;
 }
 
-export interface GuidedTourStep {
+export interface RelationshipEdge {
   id: string;
-  index: number;
+  fromComponentId: string;
+  toComponentId: string;
+  relationType: 'mechanical-drive' | 'fluid-circuit' | 'pneumatic' | 'electrical' | 'structural' | 'steering';
+  label: MultilingualText;
+  sourceRef: string;
+}
+
+export interface MaintenanceMarkerMeta {
+  markerId: string;
+  lubeId?: string;
+  filterId?: string;
+  fluidId?: string;
+  linkedComponentId: string;
+  assemblyId: AssemblyGroupId;
+  category: MaintenanceCategoryFilter;
+  verificationStyle: MarkerVerificationStyle;
+  position: [number, number, number];
   title: MultilingualText;
-  description: MultilingualText;
-  technicalCallout: MultilingualText;
-  cameraPreset: CameraPresetId;
+  subtitle: MultilingualText;
+  conditionalFlag?: 'hitch' | 'euro5' | 'propshaft-zerk' | 'steering-zerk' | 'brake-asa' | 'brake-outer';
+}
+
+export interface AcademyQuestion {
+  id: string;
+  type: 'mcq' | '3d-pick';
+  prompt: MultilingualText;
+  options?: MultilingualText[];
+  correctOptionIndex?: number;
+  targetComponentIds?: string[];
+  explanation: MultilingualText;
+  sourceRef: string;
+}
+
+export interface AcademyChapter {
+  id: string;
+  number: number;
+  title: MultilingualText;
+  objective: MultilingualText;
+  introduction: MultilingualText;
+  technicalExplanation: MultilingualText;
+  procedureSteps: MultilingualText[];
+  warnings: MultilingualText;
+  sourceRef: string;
+  relevantComponentIds: string[];
   focusComponentId: string;
+  cameraPreset: CameraPresetId;
   openHood?: boolean;
+  xrayMode?: boolean;
   cutawayMode?: boolean;
   explodeFactor?: number;
+  maintenanceMode?: boolean;
+  maintenanceFilter?: MaintenanceCategoryFilter;
+  question: AcademyQuestion;
+}
+
+export interface ChecklistItemDef {
+  id: string;
+  group: 'pre-start' | 'during-op' | 'post-op' | 'periodic';
+  ref3d: string;
+  linkedComponentId: string;
+  title: MultilingualText;
+  detail: MultilingualText;
+  safety: string;
+  sourceRef: string;
+  confidence: ConfidenceLevel;
+  conditionalVariant?: 'euro5';
+}
+
+export interface AcademyProgressState {
+  completedChapterIds: string[];
+  answeredQuestions: Record<string, { correct: boolean; selectedAnswer: string }>;
+  checkedChecklistIds: string[];
+  lastChapterIndex: number;
 }
 
 export interface AssetSlotStatus {
   assemblyId: AssemblyGroupId;
-  glbSlotPath: string;
-  status: 'procedural-blockout' | 'loading' | 'glb-loaded';
+  status: 'procedural-3d' | 'glb-loaded';
   note: string;
 }
